@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Aryan Aher Portfolio</title>
+    <title>Aryan Aher · Playground</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -13,18 +13,26 @@
     <link rel="stylesheet" href="hark.css" />
     <link rel="stylesheet" href="hark-hero.css" />
     <style>
-      .x-gh { display: flex; align-items: center; gap: 12px; }
-      .x-gh img { width: 48px; height: 48px; border-radius: var(--r-pill); border: 1px solid var(--stroke-secondary); flex: none; }
-      .x-gh p { margin: 0; font: var(--type-label); }
-      .x-gh small { display: block; font: var(--type-caption); color: var(--text-secondary); }
-      .x-cta {
-        display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-        min-height: var(--tap); padding: 0 20px; border-radius: var(--r-pill);
-        background: var(--fill-primary); color: var(--text-primary-on);
-        font: var(--type-label); font-weight: var(--weight-medium); text-decoration: none;
-        justify-self: start; transition: box-shadow var(--dur-quick) ease;
-      }
-      .x-cta:hover { box-shadow: inset 0 0 0 100px var(--hover-wash-primary-on); }
+      .x-demo { background: var(--fill-tertiary); border-radius: var(--r-l); padding: 16px; display: grid; gap: 12px; min-width: 0; }
+      .x-demo canvas { width: 100%; display: block; border-radius: var(--r-s); background: var(--fill-primary-on); touch-action: none; }
+      .x-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+      .x-row button.btn { cursor: pointer; }
+      .x-input, .x-select { font: var(--type-body); font-family: "Geist Mono", ui-monospace, monospace; min-height: var(--tap); padding: 0 12px; border-radius: var(--r-s); border: 1px solid var(--stroke-primary); background: var(--fill-primary-on); color: var(--text-primary); min-width: 0; }
+      .x-input { flex: 1 1 200px; }
+      .x-label { font: var(--type-label); color: var(--text-secondary); display: flex; gap: 8px; align-items: center; min-height: var(--tap); }
+      .x-label input[type="range"] { accent-color: var(--text-primary); width: 120px; }
+      .x-log { font: 12px/1.6 "Geist Mono", ui-monospace, monospace; color: var(--text-secondary); max-height: 168px; overflow: auto; margin: 0; padding: 12px; background: var(--fill-primary-on); border-radius: var(--r-s); white-space: pre-wrap; }
+      .x-mono { font: 12px/1.6 "Geist Mono", ui-monospace, monospace; color: var(--text-secondary); margin: 0; }
+      .x-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
+      .x-chips a { text-decoration: none; }
+      @media (pointer: coarse), (max-width: 599px) { .x-chips a.chip { min-height: var(--tap); } }
+      .x-phone { width: 100%; max-width: 340px; margin: 0 auto; padding: 16px; border: 6px solid var(--stroke-primary); border-radius: var(--r-xl); background: var(--fill-primary-on); display: grid; gap: 12px; min-height: 520px; align-content: start; }
+      .x-phone .x-select { flex: 1 1 120px; }
+      .x-phone__bar { display: flex; justify-content: space-between; font: var(--type-label); margin: 0; }
+      .x-day { font: var(--type-label); color: var(--text-secondary); margin: 8px 0 4px; }
+      .x-plan { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+      .x-plan li { background: var(--fill-tertiary); border-radius: var(--r-s); padding: 10px 12px; font: var(--type-body); }
+      .x-plan small { display: block; font: var(--type-small); color: var(--text-secondary); margin-top: 2px; }
     </style>
   </head>
   <body>
@@ -32,309 +40,624 @@
       <header class="nav glass" data-auto></header>
       <main class="main">
         <section class="hero">
-          <img class="hero__img" src="hero.jpg" alt="A developer's desk at night overlooking the Boston skyline" />
           <div class="hero__copy">
-            <p class="hero__eyebrow">Software Engineer · Boston, MA</p>
+            <p class="hero__eyebrow">Software engineer · Northeastern University</p>
             <h1>Aryan Aher</h1>
-            <p class="hero__sub">Full-stack software engineer building AI-powered products on AWS.</p>
-            <p class="hero__meta">Aryan Pravin Aher · MS CS, Northeastern</p>
-          </div>
-          <aside class="callout" aria-label="Get in touch">
-            <p class="callout__head"><span class="hark-mark" data-size="16"></span> Get in touch</p>
-            <div class="x-gh">
-              <img src="https://avatars.githubusercontent.com/u/139671846?v=4" alt="Aryan Aher's GitHub avatar" />
-              <p>aryanaher2299 <small>14 public repos on GitHub</small></p>
-            </div>
-            <p class="callout__lead">
-              <strong>Open to engineering and research roles.</strong> Start with the code, or email aher.ar@northeastern.edu.
-            </p>
-            <a class="x-cta" href="https://github.com/aryanaher2299" target="_blank" rel="noopener">View GitHub ↗</a>
+            <p class="hero__sub">I build systems you can poke at. Try them below.</p>
             <div class="links">
+              <a class="btn" href="https://github.com/aryanaher2299" target="_blank" rel="noopener">GitHub</a>
+              <a class="btn" href="https://www.linkedin.com/in/aher-aryan" target="_blank" rel="noopener">LinkedIn</a>
               <a class="btn" href="mailto:aher.ar@northeastern.edu">Email</a>
-              <a class="btn" href="https://linkedin.com/in/aher-aryan" target="_blank" rel="noopener">LinkedIn</a>
             </div>
-          </aside>
-          <p class="hero__credit">Boston, MA</p>
-        </section>
-
-        <section class="stats" aria-label="At a glance">
-          <div class="stat"><span class="stat__fig">3</span><span class="stat__label">Industry roles</span></div>
-          <div class="stat"><span class="stat__fig">2</span><span class="stat__label">Published papers</span></div>
-          <div class="stat"><span class="stat__fig">3.58</span><span class="stat__label">GPA, MS CS, Northeastern</span></div>
-          <div class="stat"><span class="stat__fig">AWS</span><span class="stat__label">Certified Cloud Practitioner, Nov 2024</span></div>
-        </section>
-
-        <section class="section" id="experience" data-nav="Experience">
-          <div class="head">
-            <p class="head__eyebrow">Experience</p>
-            <h2>AI pipelines, internal tooling and enterprise APIs, shipped to production.</h2>
+            <p class="x-chips">
+              <a class="chip chip--solid" href="#paxos">Paxos KV store</a>
+              <a class="chip" href="#balloons">Balloon map</a>
+              <a class="chip" href="#imagelab">Image lab</a>
+              <a class="chip" href="#pool">Pool simulator</a>
+              <a class="chip" href="#mos">Batch OS</a>
+              <a class="chip" href="#travelgenie">TravelGenie</a>
+            </p>
           </div>
-          <ol class="timeline">
-            <li class="is-current">
-              <p class="timeline__when">Sept 2026 to present</p>
-              <div class="timeline__what">
-                <h3>Software Engineer, Crewasis</h3>
-                <p class="fineprint">New York, NY</p>
-                <ul>
-                  <li>Designed and integrated an AI persona-generation pipeline (AWS Step Functions, EC2 GPU inference, S3, Bedrock) into a Next.js 14/TypeScript portal on Django 4.2 (DRF), PostgreSQL and AWS ECS Fargate.</li>
-                  <li>Built upload, execution-trigger, status-polling and result-rendering API routes end to end with AWS SDK v3 and Auth0 RBAC.</li>
-                  <li>Wrote pytest coverage; shipped via PR workflow gated by GitHub Actions.</li>
-                </ul>
+        </section>
+
+        <section class="section" id="paxos" data-nav="Paxos">
+          <div class="head">
+            <p class="head__eyebrow">Demo A · Distributed systems</p>
+            <h2>Paxos key-value store</h2>
+            <p class="head__sub">Five replicas agree on every write. Crash two and writes still commit; crash three and they're rejected.</p>
+          </div>
+          <div class="x-demo">
+            <canvas id="px-cv" role="img" aria-label="Five replica nodes in a ring exchanging Paxos messages"></canvas>
+            <p class="x-mono">Tap a node to crash or restart it. The lowest live node leads.</p>
+            <form class="x-row" id="px-form">
+              <input class="x-input" id="px-in" value="PUT city Boston" aria-label="Command: PUT k v, GET k or DELETE k" autocomplete="off" spellcheck="false" />
+              <button class="btn" type="submit">Run</button>
+            </form>
+            <div class="x-row">
+              <button class="btn" type="button" data-px="PUT lang Java">PUT lang Java</button>
+              <button class="btn" type="button" data-px="GET city">GET city</button>
+              <button class="btn" type="button" data-px="DELETE lang">DELETE lang</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <caption>Per-replica store</caption>
+                <thead><tr><th scope="col">Key</th><th scope="col">N1</th><th scope="col">N2</th><th scope="col">N3</th><th scope="col">N4</th><th scope="col">N5</th></tr></thead>
+                <tbody id="px-tb"></tbody>
+              </table>
+            </div>
+            <pre class="x-log" id="px-log" aria-live="polite"></pre>
+          </div>
+          <div class="prose">
+            <ul>
+              <li>Java RMI connects a client to five replica servers, each holding its own key-value map.</li>
+              <li>Writes go through Paxos (prepare, promise, accept, accepted) with two-phase commit, so a write lands only with a majority.</li>
+            </ul>
+          </div>
+          <div class="links"><a class="btn" href="https://github.com/aryanaher2299/Distributed-Key-Value-Store-System" target="_blank" rel="noopener">Source</a></div>
+        </section>
+        <section class="section" id="balloons" data-nav="Balloons">
+          <div class="head">
+            <p class="head__eyebrow">Demo B · Data visualization</p>
+            <h2>WindBorne balloon map</h2>
+            <p class="head__sub">1,000 weather balloons on a world grid, colored by altitude. Filter the band and tap a dot.</p>
+          </div>
+          <div class="x-demo">
+            <section class="stats">
+              <div class="stat"><span class="stat__fig" id="bl-n">0</span><span class="stat__label">Balloons shown</span></div>
+              <div class="stat"><span class="stat__fig" id="bl-mean">0</span><span class="stat__label">Mean altitude</span></div>
+              <div class="stat"><span class="stat__fig" id="bl-max">0</span><span class="stat__label">Max altitude</span></div>
+              <div class="stat"><span class="stat__fig" id="bl-ns">0</span><span class="stat__label">North / South</span></div>
+            </section>
+            <canvas id="bl-cv" role="img" aria-label="World map of 1,000 WindBorne balloons, colored from blue (low) to orange (high)"></canvas>
+            <div class="x-row">
+              <label class="x-label">Min <input type="range" id="bl-lo" min="0" max="22" step="0.5" value="0" /> <span id="bl-lov">0 km</span></label>
+              <label class="x-label">Max <input type="range" id="bl-hi" min="0" max="22" step="0.5" value="22" /> <span id="bl-hiv">22 km</span></label>
+            </div>
+            <p class="x-mono" id="bl-tip" aria-live="polite">Tap or hover a balloon for its position.</p>
+            <p class="fineprint">Snapshot from WindBorne's live API; the full app pulls 24 hours live. Blue is low (2 km), orange is high (22 km).</p>
+          </div>
+          <div class="prose">
+            <ul>
+              <li>Live tracking of WindBorne's balloon constellation, pulled from their public API.</li>
+              <li>The full dashboard loads the last 24 hours of snapshots, so each balloon can be followed over time.</li>
+            </ul>
+          </div>
+          <div class="links"><a class="btn" href="https://github.com/aryanaher2299/windborne-balloon-dashboard" target="_blank" rel="noopener">Source</a></div>
+        </section>
+        <section class="section" id="imagelab" data-nav="Image lab">
+          <div class="head">
+            <p class="head__eyebrow">Demo C · Image processing</p>
+            <h2>Image processing lab</h2>
+            <p class="head__sub">Stack filters on a generated scene or your own photo, and watch the RGB histogram move.</p>
+          </div>
+          <div class="x-demo">
+            <canvas id="im-cv" role="img" aria-label="The image being edited"></canvas>
+            <div class="x-row">
+              <button class="btn" type="button" data-im="blur">Blur</button>
+              <button class="btn" type="button" data-im="sharpen">Sharpen</button>
+              <button class="btn" type="button" data-im="grey">Greyscale</button>
+              <button class="btn" type="button" data-im="sepia">Sepia</button>
+              <button class="btn" type="button" data-im="reset">Reset</button>
+            </div>
+            <div class="x-row">
+              <label class="x-label">Brightness <input type="range" id="im-br" min="-100" max="100" value="0" /> <span id="im-brv">0</span></label>
+              <label class="x-label">Your image <input type="file" id="im-file" accept="image/*" /></label>
+            </div>
+            <canvas id="im-hist" role="img" aria-label="Red, green and blue histogram of the image"></canvas>
+            <p class="x-mono" id="im-st">Histogram: red, green and blue channel counts, 0 to 255.</p>
+          </div>
+          <div class="prose">
+            <ul>
+              <li>A Java Swing desktop editor built on model-view-controller: the model holds pixels, the view draws them, the controller maps commands.</li>
+              <li>Filters such as blur and sharpen are kernel convolutions; greyscale and sepia are per-pixel color transforms.</li>
+            </ul>
+          </div>
+          <div class="links"><a class="btn" href="https://github.com/aryanaher2299/Image-Processing-Application" target="_blank" rel="noopener">Source</a></div>
+        </section>
+        <section class="section" id="pool" data-nav="Pool">
+          <div class="head">
+            <p class="head__eyebrow">Demo D · Physics</p>
+            <h2>Pool simulator</h2>
+            <p class="head__sub">Drag back from the white ball and let go to shoot. Pull further for more power.</p>
+          </div>
+          <div class="x-demo">
+            <canvas id="pl-cv" role="img" aria-label="A pool table with a cue ball and nine object balls"></canvas>
+            <div class="x-row">
+              <button class="btn" type="button" id="pl-reset">Reset rack</button>
+              <p class="x-mono" id="pl-st" aria-live="polite">Potted 0 / 9 · shots 0</p>
+            </div>
+          </div>
+          <div class="prose">
+            <ul>
+              <li>Balls move under rolling friction, bounce off cushions with energy loss, and collide elastically.</li>
+              <li>Ball-to-ball collisions swap the velocity along the line of centres, as with equal masses.</li>
+            </ul>
+          </div>
+          <div class="links"><a class="btn" href="https://github.com/aryanaher2299/Pool-Simulator" target="_blank" rel="noopener">Source</a></div>
+        </section>
+        <section class="section" id="mos" data-nav="Batch OS">
+          <div class="head">
+            <p class="head__eyebrow">Demo E · Operating systems</p>
+            <h2>Batch OS scheduler</h2>
+            <p class="head__sub">A tiny machine runs a job card one instruction at a time. Edit the card to trigger an interrupt.</p>
+          </div>
+          <div class="x-demo">
+            <textarea class="x-input" id="ms-job" rows="6" spellcheck="false" aria-label="Job card" style="padding: 12px; min-height: 140px;">$AMJ000100150002
+GD10PD10LR10SR20CR20BT07PD10PD20H
+$DTA
+HELLO FROM MOS
+$END0001</textarea>
+            <div class="x-row">
+              <button class="btn" type="button" id="ms-step">Step</button>
+              <button class="btn" type="button" id="ms-run">Run</button>
+              <button class="btn" type="button" id="ms-reset">Reset</button>
+            </div>
+            <section class="stats" id="ms-regs"></section>
+            <canvas id="ms-mem" role="img" aria-label="Memory: 100 words of 4 characters"></canvas>
+            <p class="x-mono">Output</p>
+            <pre class="x-log" id="ms-out"></pre>
+            <pre class="x-log" id="ms-log" aria-live="polite"></pre>
+          </div>
+          <div class="prose">
+            <ul>
+              <li>Each job is a deck: $AMJ with job id, time limit and line limit, then program cards, $DTA, data cards and $END.</li>
+              <li>GD and PD raise SI=1 and SI=2 for the OS to read and print, H raises SI=3; bad opcodes and operands raise PI, and running past the time limit raises TI.</li>
+            </ul>
+          </div>
+          <div class="links"><a class="btn" href="https://github.com/aryanaher2299/MOS" target="_blank" rel="noopener">Source</a></div>
+        </section>
+        <section class="section" id="travelgenie" data-nav="TravelGenie">
+          <div class="head">
+            <p class="head__eyebrow">Demo F · Mobile app</p>
+            <h2>TravelGenie</h2>
+            <p class="head__sub">Pick a city and a trip length; get a day-by-day plan.</p>
+          </div>
+          <div class="x-demo">
+            <div class="x-phone">
+              <p class="x-phone__bar"><b>TravelGenie</b><span>9:41</span></p>
+              <div class="x-row">
+                <select class="x-select" id="tg-city" aria-label="City"><option>Boston</option><option>New York City</option><option>San Francisco</option></select>
+                <select class="x-select" id="tg-days" aria-label="Days"><option value="1">1 day</option><option value="2" selected>2 days</option><option value="3">3 days</option></select>
               </div>
-              <p><span class="chip chip--solid">Current</span></p>
-            </li>
-            <li>
-              <p class="timeline__when">Jan 2025 to June 2025</p>
-              <div class="timeline__what">
-                <h3>Software Developer, MilliporeSigma</h3>
-                <p class="fineprint">Danvers, MA</p>
-                <ul>
-                  <li>Full-stack internal tooling in Angular/TypeScript and C# .NET with PostgreSQL and OAuth 2.0.</li>
-                  <li>Automated FDCF revalidation workflows for 50+ engineers, improving efficiency 30%.</li>
-                  <li>SendGrid email notifications; self-service metadata lookup cut design review cycle time 40% for 30+ engineers.</li>
-                  <li>Jenkins CI/CD, Agile/Scrum.</li>
-                </ul>
-              </div>
-            </li>
-            <li>
-              <p class="timeline__when">Northeastern, MS program</p>
-              <div class="timeline__what">
-                <h3>Teaching Assistant, Northeastern University</h3>
-                <p class="fineprint">CS4530 Software Engineering</p>
-                <ul>
-                  <li>Mentored 65 students on MERN/TypeScript full-stack development.</li>
-                  <li>95% mutation test coverage on coursework apps.</li>
-                  <li>Led 4 project teams through Agile sprints with 100% on-time delivery.</li>
-                </ul>
-              </div>
-            </li>
-            <li>
-              <p class="timeline__when">July 2022 to Dec 2022</p>
-              <div class="timeline__what">
-                <h3>Associate Software Engineer, Ideas, a SAS company</h3>
-                <p class="fineprint">Pune, India</p>
-                <ul>
-                  <li>Vendor provisioning service on Spring Boot/Java with REST APIs; vendor data API endpoints for enterprise hospitality clients.</li>
-                  <li>Tuned an ML pricing model, cutting execution time 50%.</li>
-                  <li>JUnit suite at 85% coverage; Jenkins CI/CD with 95%+ release success.</li>
-                </ul>
-              </div>
-            </li>
-          </ol>
+              <button class="btn" type="button" id="tg-go">Generate itinerary</button>
+              <div id="tg-out" aria-live="polite"></div>
+            </div>
+            <p class="fineprint">This mock plans from six well-known attractions per city.</p>
+          </div>
+          <div class="prose">
+            <ul>
+              <li>A trip planner that turns a destination and a number of days into a day-by-day itinerary.</li>
+              <li>The plan spreads the city's main sights across the days, morning to evening.</li>
+            </ul>
+          </div>
+          <div class="links"><a class="btn" href="https://github.com/aryanaher2299/TravelGenie" target="_blank" rel="noopener">Source</a></div>
         </section>
-
-        <section class="section" id="projects" data-nav="Projects">
-          <div class="head">
-            <p class="head__eyebrow">Featured projects</p>
-            <h2>An AI travel platform and a consensus-backed data store.</h2>
-          </div>
-          <div class="cards">
-            <div>
-              <h3>LessGO</h3>
-              <p class="quote">AI-powered travel platform</p>
-              <p>Gemini AI with RAG over Pinecone vector search for itinerary recommendations. OAuth 2.0, Redis caching and a circuit breaker. Kubernetes + Docker on AWS via Terraform, with Prometheus monitoring.</p>
-              <p><span class="pill">React/Next.js</span> <span class="pill">Redux</span> <span class="pill">Tailwind</span> <span class="pill">Node.js</span> <span class="pill">Python</span> <span class="pill">REST</span> <span class="pill">GraphQL</span> <span class="pill">DynamoDB</span> <span class="pill">Gemini</span> <span class="pill">Pinecone</span> <span class="pill">Kubernetes</span> <span class="pill">Terraform</span></p>
-              <div class="links"><a class="btn" href="https://github.com/aryanaher2299/LessGO_IOS" target="_blank" rel="noopener">iOS app code</a></div>
-            </div>
-            <div>
-              <h3>Distributed Key-Value Store</h3>
-              <p class="quote">5,000+ ops/sec, sub-100 ms consensus</p>
-              <p>Fault-tolerant store across 5 replicated nodes. 2-Phase Commit with ACID guarantees; 100% correctness under network partitions; chaos-tested with JUnit.</p>
-              <p><span class="pill">Java</span> <span class="pill">RPC</span> <span class="pill">Threads</span> <span class="pill">2PC</span> <span class="pill">Paxos</span></p>
-              <div class="links"><a class="btn" href="https://github.com/aryanaher2299/Distributed-Key-Value-Store-System" target="_blank" rel="noopener">View code</a></div>
-            </div>
-          </div>
-        </section>
-
-        <section class="section" id="research" data-nav="Research">
-          <div class="head">
-            <p class="head__eyebrow">Research and publications</p>
-            <h2>Two published papers, in healthcare access and autonomous driving.</h2>
-          </div>
-          <div class="cards">
-            <div>
-              <h3>Online Forum for Unintended Pregnancy Queries</h3>
-              <p><span class="chip chip--solid">Published</span></p>
-              <p class="quote">International Fortune Journals, Journal of Women's Health and Development, March 2022, ISSN 2644-2884</p>
-              <p>Cloud web forum connecting people across India with NGO doctors who help for free, with AWS-backed storage built to scale.</p>
-              <p><span class="pill">HTML/CSS</span> <span class="pill">PHP</span> <span class="pill">AWS</span></p>
-            </div>
-            <div>
-              <h3>Autonomous Car for Indian Terrain</h3>
-              <p><span class="chip chip--solid">Published</span></p>
-              <p class="quote">Presented at ICERI-2022, the 7th International Conference on Engineering Research and Innovations; published in Intelligent Methods in Engineering Sciences</p>
-              <p>CNN trained on images and video for lane identification without marked lanes, pothole recognition and object detection, at about 90% accuracy.</p>
-              <p><span class="pill">Python</span> <span class="pill">CNN</span></p>
-            </div>
-          </div>
-        </section>
-
-        <section class="section" id="more" data-nav="More work">
-          <div class="head">
-            <p class="head__eyebrow">More projects</p>
-            <h2>Data analysis, systems, simulations and full-stack apps.</h2>
-          </div>
-          <div class="cards">
-            <div>
-              <h3>Food Consumption Patterns Across US States</h3>
-              <p>USDA Economic Research Service data; EDA, clustering and regression (Linear, Random Forest, Lasso, Ridge, Elastic Net, SVR) to find nutritional gaps and inform public health programs.</p>
-              <p><span class="pill">R</span> <span class="pill">readxl</span> <span class="pill">dplyr</span> <span class="pill">ggplot2</span></p>
-            </div>
-            <div>
-              <h3>Healthcare Management System</h3>
-              <p>Patient care and admin tooling for a diabetes clinic: symptom tracking, medical inventory, secure authentication. Cut admin time 40%.</p>
-              <p><span class="pill">C++</span> <span class="pill">OOP</span></p>
-              <div class="links"><a class="btn" href="https://github.com/aryanaher2299/Diabetes-Management-System" target="_blank" rel="noopener">View code</a></div>
-            </div>
-            <div>
-              <h3>Online Student Portal</h3>
-              <p>A Canvas replica: auth, dynamic dashboards, course and assignment creation, submission and grading, REST APIs.</p>
-              <p><span class="pill">React</span> <span class="pill">TypeScript</span> <span class="pill">React Router</span> <span class="pill">Node.js</span> <span class="pill">MongoDB</span></p>
-              <div class="links"><a class="btn" href="https://github.com/aryanaher2299/kanbas-react-web-app" target="_blank" rel="noopener">View frontend code</a> <a class="btn" href="https://github.com/aryanaher2299/kanbas-node-server-app" target="_blank" rel="noopener">View backend code</a></div>
-            </div>
-            <div>
-              <h3>Assignment Tracker</h3>
-              <p>Assignment submission and tracking for professors and students, on an optimized MySQL schema.</p>
-              <p><span class="pill">Django</span> <span class="pill">MySQL</span> <span class="pill">HTML/CSS</span> <span class="pill">JavaScript</span></p>
-            </div>
-            <div>
-              <h3>Image Processing App</h3>
-              <p>Text and GUI interfaces; blur, sharpen, greyscale, sepia, color correction, flipping; live histogram; save as PPM, JPG, PNG.</p>
-              <p><span class="pill">Java</span> <span class="pill">Swing</span></p>
-              <div class="links"><a class="btn" href="https://github.com/aryanaher2299/Image-Processing-Application" target="_blank" rel="noopener">View code</a></div>
-            </div>
-            <div>
-              <h3>Batch Operating System Simulation</h3>
-              <p>Custom scheduler and Master Operating System (MOS) interrupt handling, with file I/O for batch command execution.</p>
-              <p><span class="pill">Python</span></p>
-              <div class="links"><a class="btn" href="https://github.com/aryanaher2299/MOS" target="_blank" rel="noopener">View code</a></div>
-            </div>
-            <div>
-              <h3>Pool Simulator</h3>
-              <p>Constant-speed and friction physics, optimized collision detection, real-time trajectory display. JUnit tested.</p>
-              <p><span class="pill">Java</span> <span class="pill">JFrame</span></p>
-              <div class="links"><a class="btn" href="https://github.com/aryanaher2299/Pool-Simulator" target="_blank" rel="noopener">View code</a></div>
-            </div>
-          </div>
-        </section>
-
-        <section class="section" id="github" data-nav="GitHub">
-          <div class="head">
-            <p class="head__eyebrow">On GitHub</p>
-            <h2>Recent repos, from iOS apps to a client website.</h2>
-          </div>
-          <div class="cards">
-            <div>
-              <h3>TravelGenie</h3>
-              <p><span class="pill">Swift (iOS)</span></p>
-              <p class="fineprint">Updated Dec 11, 2025</p>
-              <div class="links"><a class="btn" href="https://github.com/aryanaher2299/TravelGenie" target="_blank" rel="noopener">View code</a></div>
-            </div>
-            <div>
-              <h3>LessGO iOS</h3>
-              <p><span class="pill">Swift</span></p>
-              <p class="fineprint">Updated Nov 19, 2025</p>
-              <div class="links"><a class="btn" href="https://github.com/aryanaher2299/LessGO_IOS" target="_blank" rel="noopener">View code</a></div>
-            </div>
-            <div>
-              <h3>Nishra Energy website</h3>
-              <p><span class="pill">React/JavaScript</span></p>
-              <p>Client website.</p>
-              <p class="fineprint">Updated Jan 27, 2026</p>
-              <div class="links"><a class="btn" href="https://github.com/aryanaher2299/nishra-energy-website" target="_blank" rel="noopener">View code</a></div>
-            </div>
-            <div>
-              <h3>DSA</h3>
-              <p><span class="pill">C++</span></p>
-              <p>Data structures and OOP implementations.</p>
-              <p class="fineprint">Updated Jun 7, 2024</p>
-              <div class="links"><a class="btn" href="https://github.com/aryanaher2299/DSA" target="_blank" rel="noopener">View code</a></div>
-            </div>
-          </div>
-          <div class="links">
-            <a class="btn" href="https://github.com/aryanaher2299?tab=repositories" target="_blank" rel="noopener">See all 14 repos on GitHub</a>
-          </div>
-        </section>
-
-        <section class="section" id="skills" data-nav="Skills">
-          <div class="head">
-            <p class="head__eyebrow">Skills</p>
-            <h2>From the model to the cluster it runs on.</h2>
-          </div>
-          <div class="cards">
-            <div>
-              <h3>Languages</h3>
-              <p><span class="pill">Python</span> <span class="pill">JavaScript/TypeScript</span> <span class="pill">Java</span> <span class="pill">C#</span> <span class="pill">C++</span> <span class="pill">Swift</span> <span class="pill">SQL</span> <span class="pill">R</span> <span class="pill">Shell</span></p>
-            </div>
-            <div>
-              <h3>Frameworks</h3>
-              <p><span class="pill">React</span> <span class="pill">Next.js</span> <span class="pill">Redux</span> <span class="pill">Tailwind</span> <span class="pill">Angular</span> <span class="pill">Node.js</span> <span class="pill">Express</span> <span class="pill">FastAPI</span> <span class="pill">Django</span> <span class="pill">Spring Boot</span></p>
-            </div>
-            <div>
-              <h3>AI and data</h3>
-              <p><span class="pill">Gemini</span> <span class="pill">AWS Bedrock</span> <span class="pill">RAG</span> <span class="pill">Pinecone</span> <span class="pill">Prompt engineering</span> <span class="pill">CNNs</span> <span class="pill">PostgreSQL</span> <span class="pill">MongoDB</span> <span class="pill">Redis</span> <span class="pill">DynamoDB</span> <span class="pill">MySQL</span></p>
-            </div>
-            <div>
-              <h3>Cloud and DevOps</h3>
-              <p><span class="pill">AWS Step Functions</span> <span class="pill">ECS Fargate</span> <span class="pill">EC2</span> <span class="pill">S3</span> <span class="pill">Kubernetes</span> <span class="pill">Docker</span> <span class="pill">Terraform</span> <span class="pill">Jenkins</span> <span class="pill">GitHub Actions</span> <span class="pill">Auth0</span> <span class="pill">OAuth 2.0</span> <span class="pill">pytest</span> <span class="pill">JUnit</span> <span class="pill">Linux</span></p>
-            </div>
-          </div>
-        </section>
-
-        <section class="section" id="education" data-nav="Education">
-          <div class="head">
-            <p class="head__eyebrow">Education</p>
-            <h2>MS in Computer Science at Northeastern, BTech in Pune.</h2>
-          </div>
+<!-- demos-end -->
+        <section class="section" id="also" data-nav="Also built">
+          <div class="head"><h2>Also built</h2></div>
           <div class="table-wrap">
             <table>
-              <thead>
-                <tr>
-                  <th scope="col">School</th>
-                  <th scope="col">Degree</th>
-                  <th scope="col">Dates</th>
-                  <th scope="col">GPA</th>
-                  <th scope="col">Coursework</th>
-                </tr>
-              </thead>
+              <thead><tr><th scope="col">Project</th><th scope="col">Source</th></tr></thead>
               <tbody>
-                <tr>
-                  <th scope="row">Northeastern University <small>Khoury College of Computer Sciences</small></th>
-                  <td>MS Computer Science</td>
-                  <td>Sept 2023 to Dec 2025</td>
-                  <td class="num">3.58/4.0</td>
-                  <td class="muted">Algorithms, Distributed Systems, Database Systems, Foundations of AI</td>
-                </tr>
-                <tr>
-                  <th scope="row">Vishwakarma Institute of Technology <small>Pune</small></th>
-                  <td>BTech Computer Engineering</td>
-                  <td>Sept 2019 to July 2023</td>
-                  <td class="num">8.94/10</td>
-                  <td class="muted"></td>
-                </tr>
+                <tr><th scope="row">Kanbas learning platform <small>React web app</small></th><td><a class="link" href="https://github.com/aryanaher2299/kanbas-react-web-app" target="_blank" rel="noopener">kanbas-react-web-app</a></td></tr>
+                <tr><th scope="row">Diabetes Management System <small>C++</small></th><td><a class="link" href="https://github.com/aryanaher2299/Diabetes-Management-System" target="_blank" rel="noopener">Diabetes-Management-System</a></td></tr>
+                <tr><th scope="row">Nishra Energy website</th><td><a class="link" href="https://github.com/aryanaher2299/nishra-energy-website" target="_blank" rel="noopener">nishra-energy-website</a></td></tr>
+                <tr><th scope="row">DSA in C++</th><td><a class="link" href="https://github.com/aryanaher2299/DSA" target="_blank" rel="noopener">DSA</a></td></tr>
               </tbody>
             </table>
           </div>
         </section>
-
-        <section class="section" id="contact" data-nav="Contact">
-          <div class="head">
-            <h2>Let's talk.</h2>
-            <p class="head__sub">Boston, MA</p>
-          </div>
-          <div class="links">
-            <a class="btn" href="mailto:aher.ar@northeastern.edu">aher.ar@northeastern.edu</a>
-            <a class="btn" href="https://github.com/aryanaher2299" target="_blank" rel="noopener">GitHub</a>
-            <a class="btn" href="https://linkedin.com/in/aher-aryan" target="_blank" rel="noopener">LinkedIn</a>
-          </div>
-        </section>
       </main>
       <footer class="foot">
-        <p>Aryan Pravin Aher · Boston, MA · <a class="link" href="mailto:aher.ar@northeastern.edu">aher.ar@northeastern.edu</a></p>
+        <p>Open to full-time software roles in Boston and beyond.</p>
+        <div class="links">
+          <a class="btn" href="https://github.com/aryanaher2299" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn" href="https://www.linkedin.com/in/aher-aryan" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn" href="mailto:aher.ar@northeastern.edu">Email</a>
+        </div>
         <nav aria-label="Back to sections" data-auto></nav>
         <a class="badge" href="https://hark.com/" target="_blank" rel="noopener"><span class="hark-mark"></span><span>built by hark</span></a>
       </footer>
     </div>
     <script src="hark.js"></script>
+    <script>
+      const $ = (s) => document.querySelector(s);
+      const probe = document.createElement("span");
+      probe.hidden = true;
+      document.body.appendChild(probe);
+      function tok(v) { probe.style.color = `var(${v})`; return getComputedStyle(probe).color; }
+      function fit(cv, h) {
+        const w = cv.clientWidth || 600, H = Math.round(typeof h === "function" ? h(w) : h), d = window.devicePixelRatio || 1;
+        if (cv.width !== Math.round(w * d) || cv.height !== Math.round(H * d)) { cv.width = Math.round(w * d); cv.height = Math.round(H * d); cv.style.height = H + "px"; }
+        const c = cv.getContext("2d");
+        c.setTransform(d, 0, 0, d, 0, 0);
+        c.clearRect(0, 0, w, H);
+        return { c, w, h: H };
+      }
+      const MONO = '12px "Geist Mono", ui-monospace, monospace';
+      const redraws = [];
+      const redrawAll = () => redraws.forEach((f) => f());
+      new MutationObserver(redrawAll).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+      matchMedia("(prefers-color-scheme: dark)").addEventListener("change", redrawAll);
+      let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(redrawAll, 120); });
+      function logTo(el, msg) { el.textContent = msg + "\n" + el.textContent.split("\n").slice(0, 60).join("\n"); }
+    </script>
+    <script>
+      (function () {
+        const cv = $("#px-cv"), logEl = $("#px-log"), tb = $("#px-tb"), inp = $("#px-in");
+        const N = [0, 1, 2, 3, 4].map(() => ({ up: true, s: {} }));
+        let msgs = [], busy = false, t0 = 0, done = null, ballot = 0;
+        const DUR = 750;
+        const log = (m) => logTo(logEl, m);
+        const leader = () => N.findIndex((n) => n.up);
+        const H = (w) => Math.max(240, Math.min(320, w * 0.6));
+        function pos(i, w, h) { const a = -Math.PI / 2 + (i * 2 * Math.PI) / 5, r = Math.min(w, h) * 0.36; return [w / 2 + r * Math.cos(a), h / 2 + r * Math.sin(a)]; }
+        const COL = { prepare: "--text-secondary", promise: "--fill-system-green", accept: "--fill-system-orange", accepted: "--fill-system-green" };
+        function draw(now) {
+          const { c, w, h } = fit(cv, H);
+          const k = busy ? Math.min(1, (now - t0) / DUR) : 1;
+          c.strokeStyle = tok("--stroke-primary"); c.lineWidth = 1;
+          for (let i = 0; i < 5; i++) for (let j = i + 1; j < 5; j++) { const a = pos(i, w, h), b = pos(j, w, h); c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.stroke(); }
+          c.font = MONO; c.textAlign = "center"; c.textBaseline = "middle";
+          msgs.forEach((m) => {
+            const a = pos(m.a, w, h), b = pos(m.b, w, h), f = m.drop ? Math.min(k, 0.55) : k;
+            const x = a[0] + (b[0] - a[0]) * f, y = a[1] + (b[1] - a[1]) * f;
+            c.fillStyle = tok(m.drop && k > 0.55 ? "--fill-system-red" : COL[m.k]);
+            c.beginPath(); c.arc(x, y, 6, 0, 7); c.fill();
+            if (m.b === msgs[0].b || m.a === msgs[0].a) { c.fillStyle = tok("--text-secondary"); }
+          });
+          if (msgs.length) { c.fillStyle = tok("--text-secondary"); c.fillText(msgs[0].k.toUpperCase() + " #" + ballot, w / 2, h / 2); }
+          const L = leader();
+          N.forEach((n, i) => {
+            const [x, y] = pos(i, w, h);
+            c.beginPath(); c.arc(x, y, 22, 0, 7);
+            c.setLineDash(n.up ? [] : [4, 4]);
+            c.fillStyle = tok(i === L ? "--fill-primary" : n.up ? "--fill-tertiary" : "--fill-primary-on");
+            c.fill(); c.lineWidth = 1.5; c.strokeStyle = tok(n.up ? "--stroke-primary" : "--fill-system-red"); c.stroke(); c.setLineDash([]);
+            c.fillStyle = tok(i === L ? "--text-primary-on" : n.up ? "--text-primary" : "--fill-system-red");
+            c.fillText("N" + (i + 1), x, y);
+            c.fillStyle = tok("--text-secondary");
+            c.fillText(!n.up ? "down" : i === L ? "leader" : Object.keys(n.s).length + " keys", x, y + 34);
+          });
+          if (busy) { if (k < 1) requestAnimationFrame(draw); else { busy = false; const d = done; done = null; d && d(); } }
+        }
+        const redraw = () => { if (!busy) draw(performance.now()); };
+        redraws.push(redraw);
+        function anim(list) {
+          if (!list.length) return Promise.resolve();
+          return new Promise((r) => { msgs = list; busy = true; t0 = performance.now(); done = r; requestAnimationFrame(draw); });
+        }
+        function table() {
+          const keys = [...new Set(N.flatMap((n) => Object.keys(n.s)))].sort();
+          const cell = (n, k, i) => `<td data-label="N${i + 1}" class="${n.up ? "" : "muted"}">${n.up ? (k in n.s ? esc(n.s[k]) : "—") : "down"}</td>`;
+          tb.innerHTML = keys.length ? keys.map((k) => `<tr><th scope="row">${esc(k)}</th>${N.map((n, i) => cell(n, k, i)).join("")}</tr>`).join("") : `<tr><th scope="row">empty</th>${N.map((n, i) => `<td data-label="N${i + 1}" class="muted">${n.up ? "—" : "down"}</td>`).join("")}</tr>`;
+        }
+        const esc = (s) => String(s).replace(/[&<>"]/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[ch]);
+        const finish = (m) => { msgs = []; log(m); table(); redraw(); };
+        async function exec(raw) {
+          if (busy) return log("busy: wait for the current round");
+          const p = raw.trim().split(/\s+/), op = (p[0] || "").toUpperCase(), key = p[1], val = p.slice(2).join(" ");
+          if (!["PUT", "GET", "DELETE"].includes(op) || !key || (op === "PUT" && !val)) return log("usage: PUT k v | GET k | DELETE k");
+          const L = leader();
+          if (L < 0) return log("all replicas down, restart one");
+          if (op === "GET") return log(`GET ${key} → ${key in N[L].s ? N[L].s[key] : "(not found)"}  [read from N${L + 1}]`);
+          ballot++;
+          log(`N${L + 1} PREPARE #${ballot}: ${op} ${key}${val ? " " + val : ""}`);
+          const others = [0, 1, 2, 3, 4].filter((i) => i !== L);
+          await anim(others.map((i) => ({ a: L, b: i, k: "prepare", drop: !N[i].up })));
+          if (!N[L].up) return finish(`N${L + 1} crashed mid-round, write aborted`);
+          let pr = others.filter((i) => N[i].up);
+          await anim(pr.map((i) => ({ a: i, b: L, k: "promise" })));
+          pr = pr.filter((i) => N[i].up);
+          log(`PROMISE ${pr.length + 1}/5 (need 3)`);
+          if (pr.length + 1 < 3) return finish("✗ no quorum, write rejected");
+          await anim(others.map((i) => ({ a: L, b: i, k: "accept", drop: !N[i].up })));
+          let ac = others.filter((i) => N[i].up);
+          await anim(ac.map((i) => ({ a: i, b: L, k: "accepted" })));
+          ac = ac.filter((i) => N[i].up);
+          if (!N[L].up || ac.length + 1 < 3) return finish("✗ no quorum, write rejected");
+          [L, ...ac].forEach((i) => { if (op === "PUT") N[i].s[key] = val; else delete N[i].s[key]; });
+          finish(`✓ ACCEPTED ${ac.length + 1}/5, committed ${op} ${key} on ${[L, ...ac].map((i) => "N" + (i + 1)).join(", ")}`);
+        }
+        cv.addEventListener("pointerdown", (e) => {
+          const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, w = r.width, h = r.height;
+          const i = N.findIndex((_, j) => { const [px, py] = pos(j, w, h); return Math.hypot(px - x, py - y) < 30; });
+          if (i < 0) return;
+          const n = N[i]; n.up = !n.up;
+          if (n.up) { const L = N.findIndex((m, j) => m.up && j !== i); if (L >= 0) n.s = { ...N[L].s }; log(`N${i + 1} restarted${L >= 0 ? `, caught up from N${L + 1}` : ""}`); }
+          else log(`N${i + 1} crashed (${N.filter((m) => m.up).length}/5 up)`);
+          table(); redraw();
+        });
+        $("#px-form").addEventListener("submit", (e) => { e.preventDefault(); exec(inp.value); });
+        document.querySelectorAll("[data-px]").forEach((b) => b.addEventListener("click", () => { inp.value = b.dataset.px; exec(b.dataset.px); }));
+        log("Ready: 5/5 replicas up. Try PUT, then crash three nodes.");
+        table(); redraw();
+      })();
+    </script>
+    <script type="application/json" id="balloons-data">[[48.56,-150.72,14.19],[66.35,90.74,2.72],[49.53,-68.38,2.0],[70.1,174.37,6.55],[22.8,-82.93,5.51],[-34.87,-163.87,20.36],[-59.36,61.23,19.05],[-22.07,-62.96,4.41],[-61.55,23.91,21.6],[18.02,166.65,20.37],[13.41,13.2,9.23],[22.53,-177.5,8.97],[8.5,-31.59,3.46],[43.86,-14.05,3.33],[23.25,-39.62,2.02],[49.69,-92.09,14.16],[-33.78,-88.15,14.9],[-5.88,31.82,8.48],[33.83,37.74,21.21],[-52.79,-104.37,15.62],[-60.07,11.65,3.45],[61.05,44.83,5.82],[-15.7,-84.68,2.07],[-27.85,-123.27,15.94],[14.78,-109.4,12.69],[-67.65,-3.69,21.2],[51.19,-156.69,2.05],[74.71,-164.8,19.87],[27.84,-118.01,21.93],[16.12,-105.75,7.93],[37.99,-7.17,21.35],[-55.37,-18.58,18.01],[7.28,33.89,3.81],[-15.98,-61.87,9.1],[-43.7,-85.21,17.77],[21.51,125.55,20.04],[-4.75,104.03,2.01],[-26.06,80.87,14.24],[-50.02,140.28,5.27],[72.29,165.83,2.35],[28.44,-7.92,14.53],[14.9,-132.81,4.37],[-3.9,46.25,21.57],[-38.73,-74.96,2.05],[-9.38,-113.13,15.36],[27.58,33.53,21.92],[28.09,-143.93,22.0],[49.51,149.46,7.4],[23.01,3.02,22.0],[-36.34,35.79,13.96],[16.59,165.27,18.98],[2.33,145.92,4.67],[-64.22,29.13,4.11],[40.14,-165.85,6.07],[-2.61,-80.98,4.82],[-8.44,-108.89,12.89],[-1.01,-150.59,13.28],[-50.2,120.57,20.1],[-20.62,-160.53,10.2],[26.05,167.12,5.17],[-61.26,148.48,2.36],[48.78,-129.2,2.84],[-40.34,111.92,21.33],[27.73,-172.4,6.09],[34.38,170.92,3.36],[22.09,68.72,8.53],[-47.06,-153.49,5.31],[-67.79,98.98,16.12],[20.68,-144.86,2.64],[47.09,78.14,10.91],[30.97,38.18,18.66],[27.96,-102.56,21.63],[-15.32,6.89,2.43],[-28.87,-172.34,16.4],[25.53,-179.36,19.0],[17.22,-57.33,20.13],[-56.8,146.09,21.8],[53.19,-50.61,21.91],[-78.62,-132.52,16.16],[-12.07,-35.8,21.53],[-65.12,-116.35,3.54],[81.48,125.41,9.32],[-27.64,33.42,5.97],[39.16,-156.74,13.0],[-41.44,-84.62,20.95],[-20.36,-112.09,3.22],[-12.11,124.92,17.46],[0.19,69.25,18.79],[58.77,-39.37,2.09],[-38.59,-37.66,2.02],[60.09,119.78,19.71],[-63.24,-2.33,21.85],[25.36,6.34,2.59],[-39.16,14.58,14.69],[-41.22,63.15,15.94],[67.32,-56.39,16.97],[-14.81,13.8,8.01],[48.3,154.38,21.95],[3.55,-142.03,19.54],[20.45,-130.96,5.46],[-62.7,59.23,14.37],[-44.46,-41.38,3.49],[-32.21,26.95,17.91],[2.8,24.4,20.62],[2.04,-146.17,14.03],[74.88,57.34,20.14],[28.15,41.42,3.42],[54.19,165.89,18.51],[-5.41,-157.11,2.04],[17.13,46.34,21.92],[37.97,-142.41,21.29],[-32.62,-125.03,19.23],[-40.24,63.12,2.18],[-15.71,-151.37,21.84],[65.3,-5.42,4.67],[-30.61,-64.24,3.8],[22.91,-76.06,7.27],[-74.23,171.58,2.75],[38.5,150.24,21.93],[9.42,-47.65,7.95],[-62.82,-59.42,2.34],[-69.75,55.18,5.15],[-36.48,-29.22,9.44],[-35.37,-19.95,12.81],[-7.59,-76.96,20.35],[-53.29,-132.32,21.39],[-64.36,-26.36,21.43],[29.36,-121.21,20.25],[17.57,-142.22,21.93],[53.29,64.17,4.78],[31.96,-168.49,2.08],[-45.49,156.35,16.01],[-8.39,146.66,10.11],[29.81,-172.54,2.43],[-7.05,-140.21,11.53],[40.77,92.86,18.37],[78.79,-59.91,21.99],[-0.26,-175.27,11.12],[76.39,-117.32,3.72],[-24.01,-145.49,18.09],[34.17,107.85,10.25],[-38.78,57.29,12.64],[54.55,26.63,4.13],[44.64,-58.34,12.46],[10.04,-122.39,3.14],[45.42,151.4,2.66],[-23.21,69.67,16.57],[-46.84,-174.34,21.6],[43.28,-150.57,2.06],[-10.02,11.37,5.45],[-46.69,-18.07,18.39],[-59.18,-85.34,17.99],[-12.2,27.21,10.58],[-8.34,79.17,3.33],[1.97,-141.22,10.74],[-23.08,-107.03,4.3],[7.44,-165.43,18.26],[-59.47,27.8,17.74],[33.23,4.48,21.44],[-8.27,-39.27,3.15],[-42.2,-29.99,5.13],[-39.54,103.77,21.96],[2.32,64.85,15.29],[-3.0,153.3,2.9],[-41.88,-170.28,6.09],[-71.64,111.57,10.45],[-4.87,-157.5,2.8],[55.88,93.62,9.41],[-49.47,83.78,21.11],[-45.59,110.36,15.22],[67.0,25.85,20.58],[-19.21,28.28,14.67],[18.14,-23.77,6.48],[-10.09,86.1,21.82],[-65.0,-44.22,11.49],[-7.22,-104.83,7.9],[60.75,-36.56,2.46],[49.24,177.54,9.64],[-62.59,56.69,2.02],[54.06,110.55,8.08],[61.28,105.87,2.6],[5.79,170.76,21.97],[22.06,65.95,6.57],[-19.87,49.65,3.05],[80.94,1.43,15.41],[50.46,54.61,2.05],[4.07,150.95,2.13],[-23.79,-171.26,12.06],[-24.35,89.81,9.81],[41.4,-165.79,21.75],[47.9,141.39,21.55],[-22.1,-115.91,16.72],[42.82,-12.05,13.23],[-3.79,-108.98,17.62],[52.82,159.17,3.84],[-75.02,46.77,16.65],[-12.77,-37.88,22.0],[-38.71,106.78,4.23],[-25.6,-174.56,11.87],[-54.06,-97.43,21.89],[46.69,158.32,4.83],[-32.46,20.78,8.43],[-33.4,-143.49,11.69],[38.58,53.62,16.31],[-5.63,-124.39,9.15],[-40.91,-120.51,19.64],[-25.4,-126.32,2.32],[76.07,-109.6,21.97],[36.57,-123.82,7.33],[2.24,22.78,12.46],[-60.49,-112.81,2.75],[41.74,-177.39,2.68],[58.25,-49.29,21.12],[-18.01,134.99,9.5],[-47.41,87.79,4.39],[-5.49,-106.83,2.78],[-43.62,-123.67,2.0],[-54.04,24.35,9.84],[-81.35,156.96,7.48],[-20.09,8.14,20.92],[-54.92,156.05,18.55],[57.65,-107.82,20.78],[-16.19,-156.04,5.34],[28.32,12.32,16.89],[-48.5,-0.04,6.39],[-17.66,-82.69,2.43],[-16.88,122.79,17.01],[-6.4,26.41,3.68],[-16.23,-67.99,17.56],[-9.68,174.2,3.04],[-18.49,16.91,21.94],[-25.41,177.08,14.55],[-17.06,-129.3,20.58],[-19.49,-75.38,21.31],[69.02,167.28,22.0],[46.41,-15.71,10.91],[-20.12,49.54,21.06],[-6.33,176.88,13.98],[-32.18,-95.21,21.86],[31.0,110.31,18.05],[-58.55,171.54,5.64],[-5.72,-160.61,7.63],[-6.97,-63.13,14.31],[3.09,-128.73,16.74],[-67.27,85.26,2.96],[56.18,126.35,5.29],[-49.81,18.97,7.28],[-35.68,104.91,5.24],[46.16,72.82,6.24],[15.7,100.35,18.44],[-53.4,154.52,17.28],[-3.14,105.7,13.39],[4.12,-4.66,5.31],[67.77,82.43,11.24],[-47.36,-96.27,2.41],[-41.71,-83.94,13.52],[-19.33,18.71,18.4],[15.49,39.06,5.27],[47.48,46.03,12.59],[72.99,9.57,3.52],[51.16,58.87,20.46],[-80.88,-41.77,5.87],[37.3,-72.92,9.75],[68.27,176.99,5.5],[-54.99,-95.99,2.78],[24.7,123.86,14.79],[36.53,147.21,18.3],[0.44,122.9,8.9],[32.16,82.97,13.54],[-80.53,65.6,20.01],[-40.24,121.87,21.62],[-41.56,-100.3,12.47],[32.79,134.36,3.74],[57.9,-118.84,17.91],[68.04,-78.42,2.75],[37.01,-59.47,21.39],[-79.77,-3.17,13.42],[-86.0,-157.54,2.34],[-59.53,135.35,13.29],[3.38,-150.22,4.0],[-41.69,-150.22,9.48],[61.21,127.48,11.56],[-24.64,-1.0,15.45],[-19.88,-133.47,17.09],[-16.32,-105.4,13.1],[-25.16,129.82,8.22],[14.43,-84.11,17.68],[-18.29,108.06,21.18],[66.71,-69.07,4.38],[-39.89,89.77,2.24],[-71.13,-99.99,20.28],[-2.41,111.32,20.19],[-18.95,-63.03,20.65],[-50.04,-144.47,2.93],[-23.35,145.77,21.96],[20.67,-45.52,8.39],[-33.25,-133.86,19.92],[-42.91,75.08,4.33],[-17.52,99.63,9.8],[19.42,126.39,2.01],[-68.42,-177.31,6.34],[-40.48,-41.17,11.57],[-67.23,-90.59,13.77],[12.88,-129.21,10.72],[-26.45,-23.44,13.48],[-46.79,76.84,5.84],[47.88,-9.45,21.64],[11.32,63.69,20.16],[-21.22,-13.32,11.27],[3.89,150.75,13.88],[-53.71,36.03,2.01],[54.21,178.38,8.15],[-28.56,44.79,2.99],[-49.99,171.5,11.83],[1.31,-138.65,18.04],[9.91,-137.98,10.34],[28.15,-134.87,20.37],[-49.47,23.58,10.3],[-78.6,111.32,10.53],[41.42,-146.53,21.98],[-76.17,-127.27,17.81],[76.56,-173.05,2.2],[-64.88,31.84,9.92],[-16.14,-118.28,20.0],[-2.57,-119.84,4.92],[11.26,107.45,2.99],[36.68,110.26,9.88],[-77.15,-26.28,13.45],[24.43,-44.46,20.2],[-52.11,-27.36,6.63],[26.85,-174.93,4.69],[65.35,-121.04,21.59],[70.6,155.71,3.23],[14.29,45.98,19.01],[-52.27,-6.45,21.32],[42.18,60.57,19.64],[6.55,2.03,18.84],[-54.14,53.49,12.32],[-0.3,16.78,3.9],[-7.15,64.43,21.71],[-31.65,68.03,19.68],[-41.62,117.49,7.89],[-10.98,-89.83,15.69],[-75.71,63.92,3.8],[56.34,89.22,20.99],[-1.39,86.37,4.2],[75.47,-162.3,11.8],[-57.73,157.49,2.05],[-10.86,10.31,21.8],[40.51,-88.21,11.02],[-13.44,-157.54,16.57],[-31.84,-62.03,21.78],[57.98,150.21,18.05],[-69.82,83.75,15.34],[25.81,-111.78,2.5],[24.12,76.14,8.88],[50.53,-9.56,11.22],[-1.56,56.82,18.11],[20.54,-45.22,11.69],[50.72,121.24,19.77],[37.42,-66.01,19.63],[-75.36,135.5,2.32],[68.62,-166.93,16.53],[29.23,-130.75,2.0],[10.68,118.86,2.06],[21.13,24.12,17.65],[25.53,-34.16,4.95],[-27.25,128.43,5.43],[12.22,-113.78,13.57],[10.16,-169.54,21.95],[61.98,-60.11,21.57],[-2.49,-152.02,15.2],[-19.01,139.47,6.94],[34.85,-1.79,14.51],[54.09,-174.54,20.24],[-12.68,22.43,20.87],[-58.92,12.22,14.29],[-4.98,-0.53,8.75],[-5.42,-10.09,10.42],[21.18,-162.67,9.71],[46.92,123.32,22.0],[74.14,-2.12,21.42],[-6.84,98.6,3.75],[-31.11,100.87,9.98],[-49.84,157.75,5.38],[33.14,160.7,2.79],[77.26,-126.75,20.47],[-64.31,-45.58,21.66],[-32.41,-29.34,21.97],[-58.26,-55.2,3.76],[-42.36,100.5,13.45],[-15.23,17.51,9.9],[-34.38,93.69,20.11],[-71.21,105.49,10.45],[68.21,148.14,8.97],[52.34,-45.83,2.5],[55.45,72.51,20.54],[-33.39,122.99,7.56],[-47.01,-128.65,7.19],[-30.08,-37.6,21.12],[50.86,30.41,3.36],[-47.04,86.16,2.94],[67.95,23.88,21.97],[49.12,-127.65,20.12],[20.11,-119.9,12.05],[33.72,107.5,21.9],[-2.16,-1.03,10.47],[-9.83,20.17,18.47],[-78.08,-157.81,5.44],[-40.87,-154.04,10.33],[29.22,153.83,2.21],[-40.03,-62.79,7.04],[-18.22,-32.94,21.82],[31.34,-157.91,7.29],[-16.64,81.68,4.97],[-26.5,95.66,18.0],[19.52,158.48,15.22],[10.47,-134.46,18.82],[-68.65,83.2,21.93],[56.85,-65.59,3.29],[-29.46,2.82,2.97],[59.79,-32.26,19.99],[46.08,87.2,3.07],[11.06,170.24,20.99],[18.93,-114.98,7.83],[-43.67,1.43,2.14],[59.27,-62.64,12.49],[22.15,130.47,21.97],[34.85,-51.87,16.22],[71.14,37.84,15.56],[-32.0,-14.24,12.31],[-73.87,141.78,18.68],[18.42,116.99,9.61],[80.05,-5.68,8.32],[-29.16,-20.86,21.36],[26.01,-154.84,4.32],[-27.74,-174.44,14.08],[21.88,-31.57,2.76],[56.66,13.03,2.17],[-28.84,-37.73,22.0],[83.24,-48.41,19.76],[15.47,-46.24,9.54],[58.06,28.48,4.26],[-5.97,-93.5,10.45],[-40.71,33.71,8.35],[12.94,87.71,10.27],[-19.8,38.04,11.34],[-10.06,-140.2,13.57],[4.44,-117.4,6.88],[-23.92,-166.16,16.72],[-61.88,-15.72,20.37],[-42.59,31.5,9.75],[25.14,103.33,17.96],[36.07,78.48,11.1],[-50.22,-87.94,2.7],[-7.25,110.01,5.95],[-37.4,25.5,2.15],[46.78,84.44,11.63],[-71.43,17.68,9.01],[-0.74,38.07,3.68],[13.05,-98.7,6.43],[-38.66,-57.14,17.33],[-28.25,65.59,8.61],[-50.28,-63.46,5.83],[-75.74,19.14,2.01],[50.79,-52.95,17.53],[-73.62,133.11,5.83],[-43.18,-12.3,21.39],[42.92,132.55,21.88],[15.9,-35.45,17.15],[-7.3,52.41,20.75],[79.55,58.56,16.83],[35.83,-98.38,21.09],[32.69,-122.04,19.55],[0.74,88.98,7.33],[11.56,-28.07,9.33],[30.67,167.11,21.63],[-37.88,56.02,11.22],[-1.39,152.54,4.86],[-30.52,-53.45,3.01],[-5.23,-16.75,22.0],[69.6,-109.13,14.43],[-46.4,-14.89,18.09],[-13.04,144.6,6.31],[-26.01,-35.85,21.01],[1.09,164.39,13.25],[-76.86,11.51,20.57],[-0.04,38.3,19.66],[-82.14,-93.58,21.57],[-64.3,121.91,2.78],[54.5,8.56,2.54],[-5.89,130.69,14.15],[1.38,-75.24,13.15],[-40.95,162.15,13.91],[-7.86,87.12,7.87],[17.39,-169.51,7.02],[-3.86,-151.5,11.83],[-52.83,88.14,9.64],[-65.46,-50.3,10.58],[-59.65,52.83,8.97],[43.93,-13.94,2.17],[0.33,-113.82,18.32],[54.49,-117.56,2.0],[33.86,-106.89,10.04],[-68.23,-69.98,19.6],[80.59,-96.7,4.52],[-22.05,-174.46,12.94],[-40.02,161.29,9.78],[1.91,-163.16,9.03],[-9.61,151.87,19.46],[-8.14,136.78,21.97],[-81.81,-161.44,16.66],[-54.56,-78.78,14.6],[54.05,-128.37,15.91],[-47.56,-137.0,2.72],[-39.74,38.38,21.26],[-73.6,164.88,12.71],[53.51,-124.48,21.16],[-15.3,110.53,15.08],[-71.17,-63.31,11.53],[31.44,48.13,9.27],[-6.83,-79.06,16.06],[1.65,147.06,21.74],[31.9,-42.06,13.68],[17.1,16.92,19.55],[65.76,-25.15,8.22],[-74.41,-48.74,7.2],[-24.8,59.95,6.77],[-49.09,112.7,8.52],[-24.56,0.2,17.83],[-25.54,-116.07,4.07],[-8.63,-80.88,21.89],[66.71,35.34,10.72],[-82.05,86.79,2.34],[33.57,-51.17,18.77],[16.33,-44.34,16.05],[-10.29,-167.55,3.63],[43.19,-9.83,4.36],[21.36,-89.73,2.28],[-34.07,84.99,13.31],[6.44,-111.93,5.12],[-40.81,49.39,13.1],[-12.55,82.54,15.44],[31.7,124.08,4.16],[62.86,41.96,2.61],[-10.55,87.15,8.61],[57.46,-105.78,3.6],[20.16,-56.16,20.46],[-59.81,27.83,13.35],[18.57,178.69,19.34],[7.48,-16.87,21.63],[82.04,-178.75,20.27],[72.3,1.1,8.53],[59.67,-90.97,2.04],[22.85,33.49,19.41],[70.93,-14.95,5.64],[21.38,-78.79,4.38],[-58.59,13.68,20.69],[-55.22,18.08,21.82],[38.57,83.66,12.85],[-11.18,100.83,10.85],[-51.21,16.02,16.81],[62.04,-35.3,2.31],[15.88,151.97,18.72],[-71.56,62.32,5.46],[45.38,34.95,3.06],[-42.58,7.87,22.0],[-71.11,-16.71,15.17],[-37.19,104.2,20.54],[-42.3,134.41,21.66],[40.2,-108.2,16.83],[54.86,168.98,3.04],[68.46,103.35,20.52],[28.78,-92.11,2.63],[15.12,80.74,2.15],[9.22,-48.73,6.78],[26.46,-35.95,13.97],[-57.33,-169.0,10.44],[33.58,-126.56,11.51],[16.56,-108.33,3.31],[-67.33,-74.56,8.76],[24.62,-143.59,8.88],[1.55,-133.99,17.84],[-65.9,32.98,2.78],[-23.95,156.47,3.74],[38.68,-27.47,13.0],[0.06,57.17,9.96],[-16.65,38.8,21.23],[5.83,73.87,15.67],[56.77,146.8,6.87],[-21.39,145.04,21.62],[39.34,59.86,3.17],[-10.21,-62.05,8.88],[-54.78,-76.43,2.07],[-10.7,-43.57,3.55],[-56.74,-106.18,11.19],[-2.68,124.16,13.75],[-75.43,-66.5,10.15],[26.08,55.74,19.95],[26.37,158.06,22.0],[-56.24,-106.63,16.07],[81.6,-31.23,18.84],[44.13,-87.82,21.91],[-26.18,100.54,5.07],[13.4,-145.81,21.9],[3.76,59.69,3.18],[24.25,-95.56,13.03],[-62.53,17.06,18.43],[64.7,-64.87,14.29],[52.01,-100.14,6.32],[0.81,-61.88,20.86],[13.71,-179.28,5.05],[-40.79,-3.35,15.37],[-82.04,59.76,21.86],[-62.75,-58.43,4.38],[49.97,59.31,13.76],[51.03,-17.18,17.93],[-0.79,-171.14,18.41],[-7.8,33.02,22.0],[-1.17,-173.42,12.18],[-66.53,-103.17,4.51],[-15.39,61.16,8.75],[33.75,67.1,8.89],[-18.58,8.43,17.81],[10.93,140.99,22.0],[-61.62,162.2,22.0],[-35.81,-17.59,21.59],[-88.13,141.12,5.33],[11.0,-136.32,21.38],[-78.37,154.21,21.69],[-46.27,14.45,15.64],[2.37,-33.3,20.99],[-18.25,-30.94,16.95],[-67.97,9.83,2.04],[-47.06,-100.68,2.21],[-80.45,-174.75,3.63],[43.75,-157.88,21.39],[-81.14,-123.2,14.63],[-85.61,71.78,21.68],[58.59,95.16,17.8],[-37.96,-83.06,2.32],[36.14,-119.11,21.54],[5.3,25.96,5.02],[77.14,-172.36,4.43],[83.5,95.54,3.3],[18.05,-159.0,16.39],[-6.76,-43.87,11.52],[69.73,34.05,5.72],[-47.74,-150.6,3.79],[21.37,82.65,2.04],[-59.5,-19.92,9.98],[-74.27,141.66,2.68],[85.19,-120.48,21.94],[-36.71,-87.56,2.58],[-10.83,-57.26,21.66],[25.57,33.93,8.78],[32.79,114.63,21.95],[52.71,29.99,21.65],[22.93,-163.01,16.86],[6.78,-80.81,7.87],[-44.06,-153.1,2.03],[-32.31,121.99,19.26],[0.04,-38.81,21.57],[61.94,-96.24,2.31],[2.09,110.93,18.22],[29.96,-172.29,10.67],[17.72,-123.8,8.8],[-2.9,-158.56,6.89],[58.02,44.95,13.08],[43.81,-80.19,18.22],[-4.65,32.57,13.73],[22.33,100.42,15.0],[-42.32,177.71,2.19],[-30.01,1.21,2.5],[-30.4,-178.45,21.8],[59.35,153.44,2.91],[23.07,-21.87,8.66],[-43.08,89.12,2.01],[4.05,36.83,2.0],[-2.67,-167.09,2.0],[30.75,87.61,7.78],[-32.9,-5.97,12.76],[41.49,36.59,14.04],[28.06,-34.65,20.46],[-22.31,-128.82,9.79],[0.65,-24.13,2.81],[27.08,-14.34,19.45],[-79.65,-161.6,9.84],[21.38,-78.21,20.99],[35.82,96.58,21.98],[38.9,104.24,18.46],[-6.26,-149.7,5.15],[-42.85,-176.4,15.91],[-77.62,53.43,20.82],[-25.22,137.77,2.0],[43.08,-169.87,3.72],[11.31,-179.55,3.16],[33.28,-92.56,2.49],[22.6,37.91,2.38],[10.96,158.55,11.99],[-36.39,-55.35,21.65],[53.53,158.79,6.53],[52.7,15.47,10.69],[-18.18,-134.68,2.35],[-6.81,-91.19,3.38],[52.25,-73.07,3.31],[20.21,39.58,16.79],[14.09,-26.09,21.77],[-19.18,-89.32,7.73],[53.46,-163.45,14.2],[33.48,80.77,11.46],[47.65,87.56,11.19],[-13.5,68.32,21.03],[34.55,-79.38,3.25],[34.6,-124.23,3.35],[-2.74,-49.9,13.05],[29.64,-20.77,7.13],[40.86,72.55,12.98],[-15.52,-145.19,2.81],[2.21,-170.23,2.04],[43.71,-48.53,21.66],[50.29,126.91,20.57],[2.32,-167.38,15.35],[-58.79,-169.7,21.54],[-44.26,13.75,16.04],[27.68,84.97,5.68],[-40.24,-50.09,19.47],[44.72,-56.51,19.34],[36.92,140.13,6.13],[-29.79,-99.13,20.62],[51.7,-114.29,13.57],[23.09,32.45,2.88],[-33.96,147.91,17.94],[64.64,-46.67,2.59],[-75.95,86.37,10.33],[-46.93,120.73,21.7],[-10.69,-67.97,8.12],[77.18,10.92,21.83],[-46.92,-82.1,6.68],[27.71,170.24,21.63],[26.3,136.15,16.35],[44.23,-94.51,2.16],[26.73,76.11,2.46],[28.72,-100.44,4.27],[81.7,116.59,10.33],[14.36,107.83,4.92],[7.57,-72.59,13.19],[-47.5,-117.04,2.06],[-0.74,-164.08,2.0],[14.34,130.54,22.0],[14.38,-49.27,14.56],[54.36,-10.57,10.88],[43.4,-46.27,15.53],[-4.96,101.12,7.76],[58.26,118.92,14.52],[-14.06,-159.59,2.64],[-3.3,-150.51,8.71],[-17.52,-152.37,2.71],[-42.47,1.23,3.56],[14.13,108.41,8.33],[13.65,-8.01,15.13],[29.65,-111.22,21.65],[27.27,159.6,7.47],[86.01,-48.72,14.47],[-7.52,-138.71,2.33],[-69.38,0.3,2.72],[60.8,58.89,4.9],[69.22,82.52,13.74],[-29.92,102.09,2.43],[67.81,-55.21,11.78],[30.43,161.32,15.96],[-64.98,-81.74,21.62],[-25.4,83.38,7.8],[2.55,79.87,15.0],[-28.42,165.63,10.39],[-8.25,95.21,21.74],[-62.79,-146.94,17.67],[18.76,-113.61,6.74],[23.65,-136.84,21.52],[32.45,113.51,19.63],[-34.0,73.48,3.75],[-32.5,-60.73,20.68],[12.24,159.71,2.53],[-65.29,119.66,20.99],[-48.53,168.13,12.41],[-31.42,81.85,17.4],[52.52,-95.95,5.41],[7.26,-12.54,19.38],[25.1,175.49,17.5],[-45.48,47.31,4.07],[-60.56,50.68,18.65],[35.31,78.24,18.58],[15.43,143.17,2.28],[12.87,-91.52,12.05],[-13.76,-41.39,18.7],[57.73,116.07,20.68],[-28.22,128.53,15.38],[14.03,-130.36,18.88],[59.09,-53.12,14.19],[59.52,-57.87,10.35],[76.79,-146.44,5.79],[61.85,164.34,11.84],[-36.0,-47.97,6.57],[-5.4,-30.69,2.22],[9.83,-177.37,18.69],[-58.45,-85.65,20.4],[47.8,58.76,19.06],[-47.13,51.88,3.13],[-57.13,158.1,17.15],[-70.26,-62.22,21.59],[9.13,34.05,18.78],[-56.99,89.53,8.71],[-52.11,11.78,15.64],[56.82,-24.83,19.71],[-42.12,142.16,20.29],[52.05,130.65,19.9],[-9.86,-161.0,8.41],[39.03,7.75,19.87],[-13.43,27.46,8.69],[-55.14,147.43,6.15],[-1.9,80.47,14.38],[-9.32,160.0,2.87],[51.13,-69.01,15.24],[-7.19,-101.77,20.25],[4.78,92.52,18.68],[-31.76,68.57,22.0],[32.9,141.24,12.77],[-2.44,-98.49,4.77],[10.11,84.12,20.62],[53.08,133.12,9.35],[28.18,144.57,4.47],[38.5,-75.31,14.62],[-24.56,-177.7,11.38],[2.73,126.0,9.09],[4.95,162.03,12.5],[-22.58,-11.86,11.63],[-21.65,-132.3,11.05],[3.04,-10.63,2.78],[37.29,-44.56,21.82],[-6.32,160.22,7.89],[-16.57,-15.21,2.01],[59.34,139.09,15.36],[49.37,45.0,10.65],[12.27,39.24,7.15],[65.52,-61.63,4.07],[-78.63,49.43,4.92],[9.85,95.75,19.63],[-28.31,-133.02,14.66],[-28.95,-34.49,12.44],[30.36,-71.91,7.45],[37.07,-95.88,18.36],[-40.57,-13.95,2.2],[-34.87,-167.16,21.49],[55.6,130.11,19.32],[-54.06,60.38,5.57],[22.91,-29.38,21.31],[44.82,-48.9,21.54],[-38.11,-176.25,13.36],[11.29,125.88,21.97],[-73.41,-1.1,12.75],[72.35,-148.99,3.12],[-25.25,-92.31,16.77],[-14.11,-19.86,16.98],[-37.41,31.73,18.66],[-31.97,-71.07,21.46],[-8.32,-164.63,7.49],[-73.49,-170.52,16.11],[-18.72,127.92,21.14],[-2.03,-74.37,21.61],[-6.53,-100.58,16.18],[5.43,-8.7,3.27],[47.74,-32.25,3.03],[-0.98,-163.21,2.01],[5.41,51.67,3.3],[59.26,-139.06,21.2],[-4.04,64.84,11.61],[9.39,-92.98,2.92],[-27.08,48.16,11.0],[0.86,54.34,14.73],[17.57,-155.69,7.74],[39.26,152.43,14.7],[-1.99,-30.59,2.9],[64.5,143.08,16.78],[-80.7,-133.91,2.18],[-20.68,-165.11,19.48],[12.18,-27.49,21.23],[-22.34,-114.83,3.63],[30.5,103.47,10.93],[-10.79,89.79,2.03],[49.84,117.0,19.63],[-61.27,-146.4,2.46],[-32.48,-85.3,21.72],[18.27,-122.46,21.65],[47.8,-6.58,17.37],[-73.54,16.12,4.42],[1.25,-62.39,18.75],[20.22,-131.76,16.88],[-3.13,120.54,21.87],[-41.72,154.32,2.93],[-52.73,13.74,6.93],[-58.82,-58.38,21.93],[-67.09,-140.32,15.41],[-44.85,161.86,21.08],[63.48,-152.62,11.77],[-6.36,-160.54,9.9],[-4.71,-8.49,5.39],[-70.95,62.0,16.84],[15.46,69.47,10.08],[-2.06,147.6,17.6],[-31.74,57.82,17.97],[-42.74,32.09,20.28],[33.69,145.58,21.69],[-67.26,90.0,7.59],[9.66,26.46,2.08],[55.05,-135.48,2.33],[-53.89,55.02,17.57],[7.06,157.71,3.08],[-53.05,-2.63,6.38],[15.66,-126.17,15.57],[-20.21,5.72,15.5],[-26.86,91.05,5.51],[46.05,10.64,19.01],[-20.23,152.34,3.62],[45.72,6.07,3.5],[-39.59,-99.2,21.97],[29.91,-97.57,12.53],[-80.85,127.45,2.1],[-35.97,-146.87,8.87],[62.66,-85.8,4.41],[17.82,-167.6,17.28],[51.54,32.8,3.51],[16.76,-0.56,2.14],[-59.8,-75.52,2.35],[-3.51,28.42,19.0],[12.92,-90.99,2.4],[34.91,177.51,3.02],[-83.6,-80.77,20.03],[82.64,-46.1,2.65],[45.32,130.51,3.0],[-39.8,-93.14,20.72],[-82.13,11.81,11.5],[-81.98,-107.61,3.83],[26.93,87.3,10.69],[81.97,75.88,19.43],[46.95,-119.7,15.52],[-17.3,21.04,4.74],[-66.73,119.39,2.37],[-56.81,-83.17,18.77],[-34.96,87.62,6.12],[61.9,45.82,21.1],[-1.14,-20.61,12.91],[6.3,-143.68,20.71],[20.64,3.4,13.23],[7.91,-26.14,17.89],[-44.93,165.01,2.66],[15.21,80.55,16.91],[15.73,-97.81,6.81],[-6.19,108.21,21.52],[25.32,148.0,2.86],[63.6,-68.68,7.09],[-53.1,8.34,11.66],[78.99,70.44,21.69],[76.26,145.2,2.11],[-26.19,-69.55,4.9],[-37.22,89.52,13.82],[-76.66,-98.03,20.38],[-30.23,165.15,21.52],[7.37,112.3,18.79],[-14.35,-64.69,2.91],[-65.17,-5.21,21.88],[-40.68,-48.91,11.75],[-66.21,67.66,20.55],[15.23,77.95,10.95],[11.18,-49.5,17.77],[10.94,-124.7,21.45],[4.42,55.16,21.39],[53.77,-161.58,8.39],[-59.36,-132.08,21.91],[22.25,-81.98,3.72],[-11.57,80.16,6.89],[-27.8,-117.97,12.65],[-81.99,128.65,12.56],[26.74,13.01,10.49],[15.54,-13.94,14.67],[-60.22,169.1,15.43],[33.66,-34.68,7.02],[-46.09,-154.53,17.71],[36.68,-106.33,12.02],[4.57,-164.82,3.15],[-11.03,-102.98,14.04],[43.11,-18.26,21.73],[-52.22,144.12,6.02],[-35.09,-169.58,10.59],[27.27,163.64,21.3],[-7.94,-58.1,2.27],[-51.91,-110.07,12.79],[22.74,-152.59,15.64],[7.5,93.52,8.83],[23.05,-92.22,19.21],[39.58,103.35,19.15]]</script>
+    <script>
+      (function () {
+        let raw = [];
+        try { raw = JSON.parse(document.getElementById("balloons-data").textContent) || []; } catch (e) { raw = []; }
+        const B = raw.filter((r) => r && r.length === 3 && r.every(Number.isFinite)).map((r) => r.map((x) => Math.round(x * 100) / 100));
+        const cv = $("#bl-cv"), lo = $("#bl-lo"), hi = $("#bl-hi"), tip = $("#bl-tip");
+        let sel = null, vis = [];
+        const col = (a) => `hsl(${Math.round(205 - Math.min(1, Math.max(0, (a - 2) / 20)) * 180)} 85% 58%)`;
+        const proj = (lat, lon, w, h) => [((lon + 180) / 360) * w, ((90 - lat) / 180) * h];
+        function draw() {
+          const { c, w, h } = fit(cv, (w) => w / 2);
+          const a = +lo.value, b = +hi.value, min = Math.min(a, b), max = Math.max(a, b);
+          $("#bl-lov").textContent = a + " km"; $("#bl-hiv").textContent = b + " km";
+          c.lineWidth = 1; c.font = MONO; c.fillStyle = tok("--text-secondary"); c.textBaseline = "top";
+          for (let lon = -180; lon <= 180; lon += 30) { const [x] = proj(0, lon, w, h); c.strokeStyle = tok(lon === 0 ? "--stroke-primary" : "--stroke-secondary"); c.beginPath(); c.moveTo(x, 0); c.lineTo(x, h); c.stroke(); if (w > 500 && lon > -180 && lon < 180) c.fillText(lon + "°", x + 3, h - 16); }
+          for (let lat = -60; lat <= 60; lat += 30) { const [, y] = proj(lat, 0, w, h); c.strokeStyle = tok(lat === 0 ? "--stroke-primary" : "--stroke-secondary"); c.beginPath(); c.moveTo(0, y); c.lineTo(w, y); c.stroke(); c.fillText(lat + "°", 4, y + 3); }
+          vis = B.filter((p) => p[2] >= min && p[2] <= max);
+          const r = w < 500 ? 1.8 : 2.6;
+          c.globalAlpha = 0.85;
+          vis.forEach((p) => { const [x, y] = proj(p[0], p[1], w, h); c.fillStyle = col(p[2]); c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); });
+          c.globalAlpha = 1;
+          if (sel && vis.includes(sel)) { const [x, y] = proj(sel[0], sel[1], w, h); c.strokeStyle = tok("--text-primary"); c.lineWidth = 2; c.beginPath(); c.arc(x, y, 8, 0, 7); c.stroke(); }
+          const n = vis.length, mean = n ? vis.reduce((s, p) => s + p[2], 0) / n : 0, top = n ? Math.max(...vis.map((p) => p[2])) : 0, north = vis.filter((p) => p[0] >= 0).length;
+          $("#bl-n").textContent = n.toLocaleString();
+          $("#bl-mean").textContent = mean.toFixed(1) + " km";
+          $("#bl-max").textContent = top.toFixed(1) + " km";
+          $("#bl-ns").textContent = north + " / " + (n - north);
+        }
+        function pick(e) {
+          const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+          let best = null, bd = e.pointerType === "touch" ? 20 : 12;
+          vis.forEach((p) => { const [px, py] = proj(p[0], p[1], r.width, r.height), d = Math.hypot(px - x, py - y); if (d < bd) { bd = d; best = p; } });
+          if (best === sel) return;
+          sel = best;
+          if (best) tip.textContent = `Lat ${best[0].toFixed(2)}°, Lon ${best[1].toFixed(2)}° · altitude ${best[2].toFixed(2)} km`;
+          draw();
+        }
+        cv.addEventListener("pointermove", pick);
+        cv.addEventListener("pointerdown", pick);
+        lo.addEventListener("input", draw); hi.addEventListener("input", draw);
+        redraws.push(draw);
+        draw();
+      })();
+    </script>
+    <script>
+      (function () {
+        const cv = $("#im-cv"), hc = $("#im-hist"), br = $("#im-br"), st = $("#im-st");
+        const c = cv.getContext("2d", { willReadFrequently: true });
+        let base, work, applied = [];
+        function scene() {
+          cv.width = 480; cv.height = 320;
+          const g = c.createLinearGradient(0, 0, 0, 320);
+          g.addColorStop(0, "#1e3a8a"); g.addColorStop(0.55, "#f97316"); g.addColorStop(1, "#fde68a");
+          c.fillStyle = g; c.fillRect(0, 0, 480, 320);
+          c.fillStyle = "#fef3c7"; c.beginPath(); c.arc(330, 150, 46, 0, 7); c.fill();
+          c.fillStyle = "#14532d"; c.beginPath(); c.moveTo(0, 320); c.lineTo(0, 210); c.lineTo(110, 130); c.lineTo(220, 220); c.lineTo(300, 170); c.lineTo(480, 250); c.lineTo(480, 320); c.fill();
+          c.fillStyle = "#0f172a"; c.fillRect(0, 270, 480, 50);
+          for (let x = 0; x < 480; x += 24) { c.fillStyle = (x / 24) % 2 ? "#e11d48" : "#22d3ee"; c.fillRect(x, 282, 12, 12); }
+          c.fillStyle = "#ffffff"; c.font = "600 28px Geist, sans-serif"; c.fillText("pixel lab", 24, 48);
+          base = c.getImageData(0, 0, cv.width, cv.height);
+        }
+        const copy = (d) => new ImageData(new Uint8ClampedArray(d.data), d.width, d.height);
+        function conv(src, k) {
+          const { width: w, height: h, data: s } = src, out = copy(src), o = out.data;
+          for (let y = 1; y < h - 1; y++) for (let x = 1; x < w - 1; x++) for (let ch = 0; ch < 3; ch++) {
+            let v = 0, i = 0;
+            for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) v += s[((y + dy) * w + x + dx) * 4 + ch] * k[i++];
+            o[(y * w + x) * 4 + ch] = v;
+          }
+          return out;
+        }
+        function perPixel(src, f) { const out = copy(src), d = out.data; for (let i = 0; i < d.length; i += 4) { const [r, g, b] = f(d[i], d[i + 1], d[i + 2]); d[i] = r; d[i + 1] = g; d[i + 2] = b; } return out; }
+        const OPS = {
+          blur: (s) => conv(s, [1, 2, 1, 2, 4, 2, 1, 2, 1].map((v) => v / 16)),
+          sharpen: (s) => conv(s, [0, -1, 0, -1, 5, -1, 0, -1, 0]),
+          grey: (s) => perPixel(s, (r, g, b) => { const l = 0.299 * r + 0.587 * g + 0.114 * b; return [l, l, l]; }),
+          sepia: (s) => perPixel(s, (r, g, b) => [0.393 * r + 0.769 * g + 0.189 * b, 0.349 * r + 0.686 * g + 0.168 * b, 0.272 * r + 0.534 * g + 0.131 * b]),
+        };
+        function render() {
+          const b = +br.value; $("#im-brv").textContent = b;
+          const out = b ? perPixel(work, (r, g, bl) => [r + b, g + b, bl + b]) : work;
+          c.putImageData(out, 0, 0);
+          hist(out);
+          st.textContent = "Applied: " + (applied.length ? applied.join(" → ") : "none") + (b ? ` · brightness ${b > 0 ? "+" : ""}${b}` : "");
+        }
+        let last;
+        function hist(img) {
+          if (img) last = img; if (!last) return;
+          const n = [new Uint32Array(256), new Uint32Array(256), new Uint32Array(256)], d = last.data;
+          for (let i = 0; i < d.length; i += 4) { n[0][d[i]]++; n[1][d[i + 1]]++; n[2][d[i + 2]]++; }
+          const { c: h, w, h: H } = fit(hc, 120), max = Math.max(...n.map((a) => Math.max(...a)));
+          ["rgba(239,68,68,.55)", "rgba(34,197,94,.55)", "rgba(59,130,246,.55)"].forEach((colr, k) => {
+            h.fillStyle = colr; h.beginPath(); h.moveTo(0, H);
+            for (let i = 0; i < 256; i++) h.lineTo((i / 255) * w, H - (n[k][i] / max) * (H - 6));
+            h.lineTo(w, H); h.closePath(); h.fill();
+          });
+        }
+        document.querySelectorAll("[data-im]").forEach((b) => b.addEventListener("click", () => {
+          const op = b.dataset.im;
+          if (op === "reset") { work = copy(base); applied = []; br.value = 0; }
+          else { work = OPS[op](work); applied.push(b.textContent); }
+          render();
+        }));
+        br.addEventListener("input", render);
+        $("#im-file").addEventListener("change", (e) => {
+          const f = e.target.files[0]; if (!f) return;
+          const url = URL.createObjectURL(f), img = new Image();
+          img.onload = () => {
+            const s = Math.min(1, 640 / img.width, 480 / img.height);
+            cv.width = Math.max(1, Math.round(img.width * s)); cv.height = Math.max(1, Math.round(img.height * s));
+            c.drawImage(img, 0, 0, cv.width, cv.height); URL.revokeObjectURL(url);
+            base = c.getImageData(0, 0, cv.width, cv.height); work = copy(base); applied = []; br.value = 0; render();
+          };
+          img.src = url;
+        });
+        scene(); work = copy(base); render();
+        redraws.push(() => hist());
+      })();
+    </script>
+    <script>
+      (function () {
+        const cv = $("#pl-cv"), st = $("#pl-st"), W = 1000, Ht = 500, R = 14, PR = 30;
+        const POCKETS = [[0, 0], [W / 2, -6], [W, 0], [0, Ht], [W / 2, Ht + 6], [W, Ht]];
+        const COLS = ["#facc15", "#2563eb", "#dc2626", "#7c3aed", "#f97316", "#16a34a", "#7f1d1d", "#111827", "#eab308"];
+        let balls, potted, shots, drag = null, running = false;
+        function rack() {
+          balls = [{ x: 250, y: Ht / 2, vx: 0, vy: 0, cue: true, col: "#f8fafc" }];
+          let k = 0;
+          for (let row = 0; row < 4 && k < 9; row++) for (let j = 0; j <= row && k < 9; j++) balls.push({ x: 680 + row * R * 1.8, y: Ht / 2 + (j - row / 2) * R * 2.05, vx: 0, vy: 0, col: COLS[k++] });
+          if (k < 9) balls.push({ x: 680 + 4 * R * 1.8, y: Ht / 2, vx: 0, vy: 0, col: COLS[k++] });
+          potted = 0; shots = 0; status(); draw();
+        }
+        const status = (m) => (st.textContent = `Potted ${potted} / 9 · shots ${shots}${m ? " · " + m : ""}`);
+        const moving = () => balls.some((b) => Math.hypot(b.vx, b.vy) > 0.02);
+        function step() {
+          for (const b of balls) {
+            b.x += b.vx; b.y += b.vy; b.vx *= 0.988; b.vy *= 0.988;
+            if (Math.hypot(b.vx, b.vy) < 0.03) b.vx = b.vy = 0;
+            if (b.x < R) { b.x = R; b.vx = -b.vx * 0.8; } if (b.x > W - R) { b.x = W - R; b.vx = -b.vx * 0.8; }
+            if (b.y < R) { b.y = R; b.vy = -b.vy * 0.8; } if (b.y > Ht - R) { b.y = Ht - R; b.vy = -b.vy * 0.8; }
+          }
+          for (let i = 0; i < balls.length; i++) for (let j = i + 1; j < balls.length; j++) {
+            const a = balls[i], b = balls[j], dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy);
+            if (d > 0 && d < 2 * R) {
+              const nx = dx / d, ny = dy / d, o = (2 * R - d) / 2;
+              a.x -= nx * o; a.y -= ny * o; b.x += nx * o; b.y += ny * o;
+              const p = (a.vx - b.vx) * nx + (a.vy - b.vy) * ny;
+              if (p > 0) { a.vx -= p * nx; a.vy -= p * ny; b.vx += p * nx; b.vy += p * ny; }
+            }
+          }
+          balls = balls.filter((b) => {
+            if (!POCKETS.some(([px, py]) => Math.hypot(b.x - px, b.y - py) < PR)) return true;
+            if (b.cue) { b.x = 250; b.y = Ht / 2; b.vx = b.vy = 0; status("scratch, cue ball back"); return true; }
+            potted++; status(potted === 9 ? `cleared in ${shots} shots!` : ""); return false;
+          });
+        }
+        function draw() {
+          const { c, w, h } = fit(cv, (w) => w / 2), s = w / W;
+          c.fillStyle = "#166534"; c.fillRect(0, 0, w, h);
+          c.strokeStyle = "rgba(255,255,255,.15)"; c.beginPath(); c.moveTo(250 * s, 0); c.lineTo(250 * s, h); c.stroke();
+          c.fillStyle = "#0a0a0a"; POCKETS.forEach(([x, y]) => { c.beginPath(); c.arc(x * s, Math.min(Math.max(y, 0), Ht) * s, PR * 0.8 * s, 0, 7); c.fill(); });
+          const cue = balls.find((b) => b.cue);
+          if (drag && cue) {
+            const dx = cue.x - drag.x, dy = cue.y - drag.y;
+            c.strokeStyle = "rgba(255,255,255,.7)"; c.setLineDash([6, 6]); c.beginPath(); c.moveTo(cue.x * s, cue.y * s); c.lineTo((cue.x + dx * 2) * s, (cue.y + dy * 2) * s); c.stroke(); c.setLineDash([]);
+            c.strokeStyle = "#d6a35c"; c.lineWidth = 5; c.beginPath(); c.moveTo(drag.x * s, drag.y * s); c.lineTo((drag.x - dx * 0.8) * s, (drag.y - dy * 0.8) * s); c.stroke(); c.lineWidth = 1;
+          }
+          balls.forEach((b) => { c.fillStyle = b.col; c.beginPath(); c.arc(b.x * s, b.y * s, R * s, 0, 7); c.fill(); c.fillStyle = "rgba(255,255,255,.35)"; c.beginPath(); c.arc((b.x - 4) * s, (b.y - 4) * s, R * 0.3 * s, 0, 7); c.fill(); });
+        }
+        function loop() { for (let i = 0; i < 2; i++) step(); draw(); if (moving()) requestAnimationFrame(loop); else running = false; }
+        const pt = (e) => { const r = cv.getBoundingClientRect(); return { x: ((e.clientX - r.left) / r.width) * W, y: ((e.clientY - r.top) / r.height) * Ht }; };
+        cv.addEventListener("pointerdown", (e) => { if (running) return; drag = pt(e); cv.setPointerCapture(e.pointerId); draw(); });
+        cv.addEventListener("pointermove", (e) => { if (drag) { drag = pt(e); draw(); } });
+        cv.addEventListener("pointerup", () => {
+          if (!drag) return;
+          const cue = balls.find((b) => b.cue), dx = cue.x - drag.x, dy = cue.y - drag.y, d = Math.hypot(dx, dy);
+          drag = null;
+          if (d < 8) return draw();
+          const p = Math.min(d, 300) * 0.06;
+          cue.vx = (dx / d) * p; cue.vy = (dy / d) * p; shots++; status(); running = true; requestAnimationFrame(loop);
+        });
+        cv.addEventListener("pointercancel", () => { drag = null; draw(); });
+        $("#pl-reset").addEventListener("click", () => { running = false; rack(); });
+        redraws.push(draw);
+        rack();
+      })();
+    </script>
+    <script>
+      (function () {
+        const job = $("#ms-job"), out = $("#ms-out"), logEl = $("#ms-log"), cv = $("#ms-mem"), regs = $("#ms-regs");
+        let S, timer = null;
+        const log = (m) => logTo(logEl, m);
+        function reset() {
+          stop();
+          S = { M: Array(100).fill(""), IR: "", IC: 0, R: "", C: false, SI: 0, PI: 0, TI: 0, TTC: 0, TTL: 0, TLL: 0, LLC: 0, data: [], done: false, hot: -1 };
+          out.textContent = ""; logEl.textContent = "";
+          const lines = job.value.split("\n").map((l) => l.replace(/\r/g, ""));
+          const amj = lines.findIndex((l) => l.startsWith("$AMJ")), dta = lines.findIndex((l) => l.startsWith("$DTA"));
+          if (amj < 0 || dta < 0) { S.done = true; log("Load error: job needs $AMJ and $DTA cards"); return paint(); }
+          S.TTL = parseInt(lines[amj].slice(8, 12)) || 10; S.TLL = parseInt(lines[amj].slice(12, 16)) || 1;
+          let blk = 0;
+          lines.slice(amj + 1, dta).forEach((card) => { for (let i = 0; i < card.length && blk < 100; i += 4) S.M[blk++] = card.slice(i, i + 4); blk = Math.ceil(blk / 10) * 10; });
+          const end = lines.findIndex((l) => l.startsWith("$END"));
+          S.data = lines.slice(dta + 1, end < 0 ? undefined : end);
+          log(`LOAD job ${lines[amj].slice(4, 8)} · TTL ${S.TTL} · TLL ${S.TLL} · ${S.data.length} data card(s)`);
+          paint();
+        }
+        function terminate(m) { S.done = true; S.hot = -1; log("TERMINATE: " + m); out.textContent += "\n— " + m; stop(); }
+        function step() {
+          if (S.done) return;
+          S.SI = S.PI = S.TI = 0;
+          S.IR = S.M[S.IC] || ""; const at = S.IC; S.IC++; S.hot = at;
+          const op = S.IR.slice(0, 2).trim(), x = S.IR[0] === "H" ? 0 : /^\d\d$/.test(S.IR.slice(2, 4)) ? +S.IR.slice(2, 4) : NaN;
+          if (S.IR[0] === "H") S.SI = 3;
+          else if (!["GD", "PD", "LR", "SR", "CR", "BT"].includes(op)) S.PI = 1;
+          else if (Number.isNaN(x)) S.PI = 2;
+          else if (op === "GD") S.SI = 1;
+          else if (op === "PD") S.SI = 2;
+          else if (op === "LR") S.R = S.M[x];
+          else if (op === "SR") { S.M[x] = S.R; S.hot = x; }
+          else if (op === "CR") S.C = S.R === S.M[x];
+          else if (op === "BT" && S.C) S.IC = x;
+          S.TTC++;
+          if (S.TTC > S.TTL) S.TI = 2;
+          log(`${String(at).padStart(2, "0")}: ${S.IR.padEnd(4)}  SI=${S.SI} PI=${S.PI} TI=${S.TI}`);
+          if (S.TI === 2 && !S.SI) terminate("TI=2, time limit exceeded");
+          else if (S.PI === 1) terminate("PI=1, operation code error");
+          else if (S.PI === 2) terminate("PI=2, operand error");
+          else if (S.SI === 1) {
+            if (!S.data.length) terminate("SI=1, out of data");
+            else { const card = S.data.shift(), b = Math.floor(x / 10) * 10; for (let i = 0; i < 10; i++) S.M[b + i] = card.slice(i * 4, i * 4 + 4); S.hot = b; log(`  MOS read "${card}" → block ${b}`); }
+          } else if (S.SI === 2) {
+            if (++S.LLC > S.TLL) terminate("SI=2, line limit exceeded");
+            else { const b = Math.floor(x / 10) * 10; out.textContent += (out.textContent ? "\n" : "") + S.M.slice(b, b + 10).join("").trimEnd(); }
+          } else if (S.SI === 3) terminate("SI=3, program terminated normally");
+          if (!S.done && S.TI === 2) terminate("TI=2, time limit exceeded");
+          if (!S.done && S.IC > 99) terminate("IC ran past memory");
+          paint();
+        }
+        function paint() {
+          const r = [["IR", S.IR || "—"], ["IC", String(S.IC).padStart(2, "0")], ["R", S.R || "—"], ["C", S.C ? "T" : "F"], ["SI PI TI", `${S.SI} ${S.PI} ${S.TI}`], ["Time", `${S.TTC}/${S.TTL}`]];
+          regs.innerHTML = r.map(([l, v]) => `<div class="stat"><span class="stat__fig">${v.replace(/&/g, "&amp;").replace(/</g, "&lt;")}</span><span class="stat__label">${l}</span></div>`).join("");
+          const { c, w, h } = fit(cv, (w) => Math.min(300, w * 0.55)), cw = w / 10, ch = h / 10;
+          c.font = (cw < 50 ? "10px" : "12px") + ' "Geist Mono", ui-monospace, monospace'; c.textAlign = "center"; c.textBaseline = "middle";
+          for (let i = 0; i < 100; i++) {
+            const x = (i % 10) * cw, y = Math.floor(i / 10) * ch;
+            if (i === S.IC && !S.done) { c.fillStyle = tok("--fill-primary"); c.fillRect(x + 1, y + 1, cw - 2, ch - 2); }
+            else if (i === S.hot) { c.fillStyle = tok("--fill-tertiary"); c.fillRect(x + 1, y + 1, cw - 2, ch - 2); }
+            c.strokeStyle = tok("--stroke-secondary"); c.strokeRect(x + 0.5, y + 0.5, cw - 1, ch - 1);
+            c.fillStyle = tok(i === S.IC && !S.done ? "--text-primary-on" : S.M[i] ? "--text-primary" : "--text-secondary");
+            c.fillText(S.M[i] || String(i).padStart(2, "0"), x + cw / 2, y + ch / 2);
+          }
+        }
+        function stop() { clearInterval(timer); timer = null; $("#ms-run").textContent = "Run"; }
+        $("#ms-step").addEventListener("click", () => { stop(); step(); });
+        $("#ms-run").addEventListener("click", () => { if (timer) return stop(); if (S.done) reset(); $("#ms-run").textContent = "Pause"; timer = setInterval(step, 450); });
+        $("#ms-reset").addEventListener("click", reset);
+        redraws.push(() => S && paint());
+        reset();
+      })();
+    </script>
+    <script>
+      (function () {
+        const SPOTS = {
+          Boston: [["Freedom Trail", "2.5-mile walk past 16 historic sites"], ["Boston Common & Public Garden", "Swan Boats and the oldest US park"], ["Faneuil Hall & Quincy Market", "Lunch and street performers"], ["Museum of Fine Arts", "Art from across the world"], ["Fenway Park", "Tour or a Red Sox game"], ["North End", "Italian dinner and cannoli"]],
+          "New York City": [["Central Park", "Bethesda Terrace and the Mall"], ["Metropolitan Museum of Art", "Five thousand years of art"], ["Statue of Liberty", "Ferry from Battery Park"], ["Brooklyn Bridge", "Walk across to DUMBO"], ["The High Line", "Park on an old rail line"], ["Times Square", "Lights after dark"]],
+          "San Francisco": [["Golden Gate Bridge", "Walk or bike the span"], ["Alcatraz Island", "Book the ferry ahead"], ["Fisherman's Wharf", "Sea lions at Pier 39"], ["Golden Gate Park", "Gardens and museums"], ["Lombard Street", "The crooked block"], ["Chinatown", "Dinner in the oldest Chinatown in North America"]],
+        };
+        const SLOTS = ["Morning", "Afternoon", "Evening"];
+        const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+        $("#tg-go").addEventListener("click", () => {
+          const city = $("#tg-city").value, days = +$("#tg-days").value, list = SPOTS[city], per = days === 3 ? 2 : 3;
+          let html = "", k = 0;
+          for (let d = 1; d <= days; d++) {
+            html += `<p class="x-day">Day ${d}</p><ul class="x-plan">`;
+            for (let s = 0; s < per && k < list.length; s++, k++) html += `<li><span class="pill">${days === 3 ? SLOTS[s * 2] : SLOTS[s]}</span> <b>${esc(list[k][0])}</b><small>${esc(list[k][1])}</small></li>`;
+            html += "</ul>";
+          }
+          $("#tg-out").innerHTML = html;
+        });
+        $("#tg-go").click();
+      })();
+    </script>
+<!-- scripts-end -->
   </body>
 </html>

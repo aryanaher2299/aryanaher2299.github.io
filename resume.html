@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Aryan Aher Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&display=swap"
+    />
+    <link rel="stylesheet" href="hark.css" />
+    <link rel="stylesheet" href="hark-hero.css" />
+    <style>
+      .x-gh { display: flex; align-items: center; gap: 12px; }
+      .x-gh img { width: 48px; height: 48px; border-radius: var(--r-pill); border: 1px solid var(--stroke-secondary); flex: none; }
+      .x-gh p { margin: 0; font: var(--type-label); }
+      .x-gh small { display: block; font: var(--type-caption); color: var(--text-secondary); }
+      .x-cta {
+        display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+        min-height: var(--tap); padding: 0 20px; border-radius: var(--r-pill);
+        background: var(--fill-primary); color: var(--text-primary-on);
+        font: var(--type-label); font-weight: var(--weight-medium); text-decoration: none;
+        justify-self: start; transition: box-shadow var(--dur-quick) ease;
+      }
+      .x-cta:hover { box-shadow: inset 0 0 0 100px var(--hover-wash-primary-on); }
+    </style>
+  </head>
+  <body>
+    <div class="page" id="top">
+      <header class="nav glass" data-auto></header>
+      <main class="main">
+        <section class="hero">
+          <img class="hero__img" src="hero.jpg" alt="A developer's desk at night overlooking the Boston skyline" />
+          <div class="hero__copy">
+            <p class="hero__eyebrow">Software Engineer · Boston, MA</p>
+            <h1>Aryan Aher</h1>
+            <p class="hero__sub">Full-stack software engineer building AI-powered products on AWS.</p>
+            <p class="hero__meta">Aryan Pravin Aher · MS CS, Northeastern</p>
+          </div>
+          <aside class="callout" aria-label="Get in touch">
+            <p class="callout__head"><span class="hark-mark" data-size="16"></span> Get in touch</p>
+            <div class="x-gh">
+              <img src="https://avatars.githubusercontent.com/u/139671846?v=4" alt="Aryan Aher's GitHub avatar" />
+              <p>aryanaher2299 <small>14 public repos on GitHub</small></p>
+            </div>
+            <p class="callout__lead">
+              <strong>Open to engineering and research roles.</strong> Start with the code, or email aher.ar@northeastern.edu.
+            </p>
+            <a class="x-cta" href="https://github.com/aryanaher2299" target="_blank" rel="noopener">View GitHub ↗</a>
+            <div class="links">
+              <a class="btn" href="mailto:aher.ar@northeastern.edu">Email</a>
+              <a class="btn" href="https://linkedin.com/in/aher-aryan" target="_blank" rel="noopener">LinkedIn</a>
+            </div>
+          </aside>
+          <p class="hero__credit">Boston, MA</p>
+        </section>
+
+        <section class="stats" aria-label="At a glance">
+          <div class="stat"><span class="stat__fig">3</span><span class="stat__label">Industry roles</span></div>
+          <div class="stat"><span class="stat__fig">2</span><span class="stat__label">Published papers</span></div>
+          <div class="stat"><span class="stat__fig">3.58</span><span class="stat__label">GPA, MS CS, Northeastern</span></div>
+          <div class="stat"><span class="stat__fig">AWS</span><span class="stat__label">Certified Cloud Practitioner, Nov 2024</span></div>
+        </section>
+
+        <section class="section" id="experience" data-nav="Experience">
+          <div class="head">
+            <p class="head__eyebrow">Experience</p>
+            <h2>AI pipelines, internal tooling and enterprise APIs, shipped to production.</h2>
+          </div>
+          <ol class="timeline">
+            <li class="is-current">
+              <p class="timeline__when">Sept 2026 to present</p>
+              <div class="timeline__what">
+                <h3>Software Engineer, Crewasis</h3>
+                <p class="fineprint">New York, NY</p>
+                <ul>
+                  <li>Designed and integrated an AI persona-generation pipeline (AWS Step Functions, EC2 GPU inference, S3, Bedrock) into a Next.js 14/TypeScript portal on Django 4.2 (DRF), PostgreSQL and AWS ECS Fargate.</li>
+                  <li>Built upload, execution-trigger, status-polling and result-rendering API routes end to end with AWS SDK v3 and Auth0 RBAC.</li>
+                  <li>Wrote pytest coverage; shipped via PR workflow gated by GitHub Actions.</li>
+                </ul>
+              </div>
+              <p><span class="chip chip--solid">Current</span></p>
+            </li>
+            <li>
+              <p class="timeline__when">Jan 2025 to June 2025</p>
+              <div class="timeline__what">
+                <h3>Software Developer, MilliporeSigma</h3>
+                <p class="fineprint">Danvers, MA</p>
+                <ul>
+                  <li>Full-stack internal tooling in Angular/TypeScript and C# .NET with PostgreSQL and OAuth 2.0.</li>
+                  <li>Automated FDCF revalidation workflows for 50+ engineers, improving efficiency 30%.</li>
+                  <li>SendGrid email notifications; self-service metadata lookup cut design review cycle time 40% for 30+ engineers.</li>
+                  <li>Jenkins CI/CD, Agile/Scrum.</li>
+                </ul>
+              </div>
+            </li>
+            <li>
+              <p class="timeline__when">Northeastern, MS program</p>
+              <div class="timeline__what">
+                <h3>Teaching Assistant, Northeastern University</h3>
+                <p class="fineprint">CS4530 Software Engineering</p>
+                <ul>
+                  <li>Mentored 65 students on MERN/TypeScript full-stack development.</li>
+                  <li>95% mutation test coverage on coursework apps.</li>
+                  <li>Led 4 project teams through Agile sprints with 100% on-time delivery.</li>
+                </ul>
+              </div>
+            </li>
+            <li>
+              <p class="timeline__when">July 2022 to Dec 2022</p>
+              <div class="timeline__what">
+                <h3>Associate Software Engineer, Ideas, a SAS company</h3>
+                <p class="fineprint">Pune, India</p>
+                <ul>
+                  <li>Vendor provisioning service on Spring Boot/Java with REST APIs; vendor data API endpoints for enterprise hospitality clients.</li>
+                  <li>Tuned an ML pricing model, cutting execution time 50%.</li>
+                  <li>JUnit suite at 85% coverage; Jenkins CI/CD with 95%+ release success.</li>
+                </ul>
+              </div>
+            </li>
+          </ol>
+        </section>
+
+        <section class="section" id="projects" data-nav="Projects">
+          <div class="head">
+            <p class="head__eyebrow">Featured projects</p>
+            <h2>An AI travel platform and a consensus-backed data store.</h2>
+          </div>
+          <div class="cards">
+            <div>
+              <h3>LessGO</h3>
+              <p class="quote">AI-powered travel platform</p>
+              <p>Gemini AI with RAG over Pinecone vector search for itinerary recommendations. OAuth 2.0, Redis caching and a circuit breaker. Kubernetes + Docker on AWS via Terraform, with Prometheus monitoring.</p>
+              <p><span class="pill">React/Next.js</span> <span class="pill">Redux</span> <span class="pill">Tailwind</span> <span class="pill">Node.js</span> <span class="pill">Python</span> <span class="pill">REST</span> <span class="pill">GraphQL</span> <span class="pill">DynamoDB</span> <span class="pill">Gemini</span> <span class="pill">Pinecone</span> <span class="pill">Kubernetes</span> <span class="pill">Terraform</span></p>
+              <div class="links"><a class="btn" href="https://github.com/aryanaher2299/LessGO_IOS" target="_blank" rel="noopener">iOS app code</a></div>
+            </div>
+            <div>
+              <h3>Distributed Key-Value Store</h3>
+              <p class="quote">5,000+ ops/sec, sub-100 ms consensus</p>
+              <p>Fault-tolerant store across 5 replicated nodes. 2-Phase Commit with ACID guarantees; 100% correctness under network partitions; chaos-tested with JUnit.</p>
+              <p><span class="pill">Java</span> <span class="pill">RPC</span> <span class="pill">Threads</span> <span class="pill">2PC</span> <span class="pill">Paxos</span></p>
+              <div class="links"><a class="btn" href="https://github.com/aryanaher2299/Distributed-Key-Value-Store-System" target="_blank" rel="noopener">View code</a></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="research" data-nav="Research">
+          <div class="head">
+            <p class="head__eyebrow">Research and publications</p>
+            <h2>Two published papers, in healthcare access and autonomous driving.</h2>
+          </div>
+          <div class="cards">
+            <div>
+              <h3>Online Forum for Unintended Pregnancy Queries</h3>
+              <p><span class="chip chip--solid">Published</span></p>
+              <p class="quote">International Fortune Journals, Journal of Women's Health and Development, March 2022, ISSN 2644-2884</p>
+              <p>Cloud web forum connecting people across India with NGO doctors who help for free, with AWS-backed storage built to scale.</p>
+              <p><span class="pill">HTML/CSS</span> <span class="pill">PHP</span> <span class="pill">AWS</span></p>
+            </div>
+            <div>
+              <h3>Autonomous Car for Indian Terrain</h3>
+              <p><span class="chip chip--solid">Published</span></p>
+              <p class="quote">Presented at ICERI-2022, the 7th International Conference on Engineering Research and Innovations; published in Intelligent Methods in Engineering Sciences</p>
+              <p>CNN trained on images and video for lane identification without marked lanes, pothole recognition and object detection, at about 90% accuracy.</p>
+              <p><span class="pill">Python</span> <span class="pill">CNN</span></p>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="more" data-nav="More work">
+          <div class="head">
+            <p class="head__eyebrow">More projects</p>
+            <h2>Data analysis, systems, simulations and full-stack apps.</h2>
+          </div>
+          <div class="cards">
+            <div>
+              <h3>Food Consumption Patterns Across US States</h3>
+              <p>USDA Economic Research Service data; EDA, clustering and regression (Linear, Random Forest, Lasso, Ridge, Elastic Net, SVR) to find nutritional gaps and inform public health programs.</p>
+              <p><span class="pill">R</span> <span class="pill">readxl</span> <span class="pill">dplyr</span> <span class="pill">ggplot2</span></p>
+            </div>
+            <div>
+              <h3>Healthcare Management System</h3>
+              <p>Patient care and admin tooling for a diabetes clinic: symptom tracking, medical inventory, secure authentication. Cut admin time 40%.</p>
+              <p><span class="pill">C++</span> <span class="pill">OOP</span></p>
+              <div class="links"><a class="btn" href="https://github.com/aryanaher2299/Diabetes-Management-System" target="_blank" rel="noopener">View code</a></div>
+            </div>
+            <div>
+              <h3>Online Student Portal</h3>
+              <p>A Canvas replica: auth, dynamic dashboards, course and assignment creation, submission and grading, REST APIs.</p>
+              <p><span class="pill">React</span> <span class="pill">TypeScript</span> <span class="pill">React Router</span> <span class="pill">Node.js</span> <span class="pill">MongoDB</span></p>
+              <div class="links"><a class="btn" href="https://github.com/aryanaher2299/kanbas-react-web-app" target="_blank" rel="noopener">View frontend code</a> <a class="btn" href="https://github.com/aryanaher2299/kanbas-node-server-app" target="_blank" rel="noopener">View backend code</a></div>
+            </div>
+            <div>
+              <h3>Assignment Tracker</h3>
+              <p>Assignment submission and tracking for professors and students, on an optimized MySQL schema.</p>
+              <p><span class="pill">Django</span> <span class="pill">MySQL</span> <span class="pill">HTML/CSS</span> <span class="pill">JavaScript</span></p>
+            </div>
+            <div>
+              <h3>Image Processing App</h3>
+              <p>Text and GUI interfaces; blur, sharpen, greyscale, sepia, color correction, flipping; live histogram; save as PPM, JPG, PNG.</p>
+              <p><span class="pill">Java</span> <span class="pill">Swing</span></p>
+              <div class="links"><a class="btn" href="https://github.com/aryanaher2299/Image-Processing-Application" target="_blank" rel="noopener">View code</a></div>
+            </div>
+            <div>
+              <h3>Batch Operating System Simulation</h3>
+              <p>Custom scheduler and Master Operating System (MOS) interrupt handling, with file I/O for batch command execution.</p>
+              <p><span class="pill">Python</span></p>
+              <div class="links"><a class="btn" href="https://github.com/aryanaher2299/MOS" target="_blank" rel="noopener">View code</a></div>
+            </div>
+            <div>
+              <h3>Pool Simulator</h3>
+              <p>Constant-speed and friction physics, optimized collision detection, real-time trajectory display. JUnit tested.</p>
+              <p><span class="pill">Java</span> <span class="pill">JFrame</span></p>
+              <div class="links"><a class="btn" href="https://github.com/aryanaher2299/Pool-Simulator" target="_blank" rel="noopener">View code</a></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="github" data-nav="GitHub">
+          <div class="head">
+            <p class="head__eyebrow">On GitHub</p>
+            <h2>Recent repos, from iOS apps to a client website.</h2>
+          </div>
+          <div class="cards">
+            <div>
+              <h3>TravelGenie</h3>
+              <p><span class="pill">Swift (iOS)</span></p>
+              <p class="fineprint">Updated Dec 11, 2025</p>
+              <div class="links"><a class="btn" href="https://github.com/aryanaher2299/TravelGenie" target="_blank" rel="noopener">View code</a></div>
+            </div>
+            <div>
+              <h3>LessGO iOS</h3>
+              <p><span class="pill">Swift</span></p>
+              <p class="fineprint">Updated Nov 19, 2025</p>
+              <div class="links"><a class="btn" href="https://github.com/aryanaher2299/LessGO_IOS" target="_blank" rel="noopener">View code</a></div>
+            </div>
+            <div>
+              <h3>Nishra Energy website</h3>
+              <p><span class="pill">React/JavaScript</span></p>
+              <p>Client website.</p>
+              <p class="fineprint">Updated Jan 27, 2026</p>
+              <div class="links"><a class="btn" href="https://github.com/aryanaher2299/nishra-energy-website" target="_blank" rel="noopener">View code</a></div>
+            </div>
+            <div>
+              <h3>DSA</h3>
+              <p><span class="pill">C++</span></p>
+              <p>Data structures and OOP implementations.</p>
+              <p class="fineprint">Updated Jun 7, 2024</p>
+              <div class="links"><a class="btn" href="https://github.com/aryanaher2299/DSA" target="_blank" rel="noopener">View code</a></div>
+            </div>
+          </div>
+          <div class="links">
+            <a class="btn" href="https://github.com/aryanaher2299?tab=repositories" target="_blank" rel="noopener">See all 14 repos on GitHub</a>
+          </div>
+        </section>
+
+        <section class="section" id="skills" data-nav="Skills">
+          <div class="head">
+            <p class="head__eyebrow">Skills</p>
+            <h2>From the model to the cluster it runs on.</h2>
+          </div>
+          <div class="cards">
+            <div>
+              <h3>Languages</h3>
+              <p><span class="pill">Python</span> <span class="pill">JavaScript/TypeScript</span> <span class="pill">Java</span> <span class="pill">C#</span> <span class="pill">C++</span> <span class="pill">Swift</span> <span class="pill">SQL</span> <span class="pill">R</span> <span class="pill">Shell</span></p>
+            </div>
+            <div>
+              <h3>Frameworks</h3>
+              <p><span class="pill">React</span> <span class="pill">Next.js</span> <span class="pill">Redux</span> <span class="pill">Tailwind</span> <span class="pill">Angular</span> <span class="pill">Node.js</span> <span class="pill">Express</span> <span class="pill">FastAPI</span> <span class="pill">Django</span> <span class="pill">Spring Boot</span></p>
+            </div>
+            <div>
+              <h3>AI and data</h3>
+              <p><span class="pill">Gemini</span> <span class="pill">AWS Bedrock</span> <span class="pill">RAG</span> <span class="pill">Pinecone</span> <span class="pill">Prompt engineering</span> <span class="pill">CNNs</span> <span class="pill">PostgreSQL</span> <span class="pill">MongoDB</span> <span class="pill">Redis</span> <span class="pill">DynamoDB</span> <span class="pill">MySQL</span></p>
+            </div>
+            <div>
+              <h3>Cloud and DevOps</h3>
+              <p><span class="pill">AWS Step Functions</span> <span class="pill">ECS Fargate</span> <span class="pill">EC2</span> <span class="pill">S3</span> <span class="pill">Kubernetes</span> <span class="pill">Docker</span> <span class="pill">Terraform</span> <span class="pill">Jenkins</span> <span class="pill">GitHub Actions</span> <span class="pill">Auth0</span> <span class="pill">OAuth 2.0</span> <span class="pill">pytest</span> <span class="pill">JUnit</span> <span class="pill">Linux</span></p>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="education" data-nav="Education">
+          <div class="head">
+            <p class="head__eyebrow">Education</p>
+            <h2>MS in Computer Science at Northeastern, BTech in Pune.</h2>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">School</th>
+                  <th scope="col">Degree</th>
+                  <th scope="col">Dates</th>
+                  <th scope="col">GPA</th>
+                  <th scope="col">Coursework</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Northeastern University <small>Khoury College of Computer Sciences</small></th>
+                  <td>MS Computer Science</td>
+                  <td>Sept 2023 to Dec 2025</td>
+                  <td class="num">3.58/4.0</td>
+                  <td class="muted">Algorithms, Distributed Systems, Database Systems, Foundations of AI</td>
+                </tr>
+                <tr>
+                  <th scope="row">Vishwakarma Institute of Technology <small>Pune</small></th>
+                  <td>BTech Computer Engineering</td>
+                  <td>Sept 2019 to July 2023</td>
+                  <td class="num">8.94/10</td>
+                  <td class="muted"></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="section" id="contact" data-nav="Contact">
+          <div class="head">
+            <h2>Let's talk.</h2>
+            <p class="head__sub">Boston, MA</p>
+          </div>
+          <div class="links">
+            <a class="btn" href="mailto:aher.ar@northeastern.edu">aher.ar@northeastern.edu</a>
+            <a class="btn" href="https://github.com/aryanaher2299" target="_blank" rel="noopener">GitHub</a>
+            <a class="btn" href="https://linkedin.com/in/aher-aryan" target="_blank" rel="noopener">LinkedIn</a>
+          </div>
+        </section>
+      </main>
+      <footer class="foot">
+        <p>Aryan Pravin Aher · Boston, MA · <a class="link" href="mailto:aher.ar@northeastern.edu">aher.ar@northeastern.edu</a></p>
+        <nav aria-label="Back to sections" data-auto></nav>
+        <a class="badge" href="https://hark.com/" target="_blank" rel="noopener"><span class="hark-mark"></span><span>built by hark</span></a>
+      </footer>
+    </div>
+    <script src="hark.js"></script>
+  </body>
+</html>
