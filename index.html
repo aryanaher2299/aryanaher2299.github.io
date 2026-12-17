@@ -955,7 +955,106 @@ tr.is-highlight > :last-child { box-shadow: 12px 0 var(--fill-tertiary); }
           <div class="links">
             <a class="btn" href="https://github.com/aryanaher2299/TravelGenie" rel="noopener" target="_blank">Web source</a>
             <a class="btn" href="https://github.com/aryanaher2299/LessGO_IOS" rel="noopener" target="_blank">iOS source</a>
+            <a class="btn" href="https://github.com/aryanaher2299/lessgo_multiagent" rel="noopener" target="_blank">Multi agent source</a>
           </div>
+          <div class="x-flowwrap" id="ma-wrap">
+            <h3>Multi agent planner, live</h3>
+            <p class="fineprint">A planner agent splits your request, four specialist agents work in parallel, and a synthesizer merges their notes into one itinerary. This calls the real backend and Gemini, so you can watch each agent finish.</p>
+          </div>
+          <div class="x-demo" id="ma-demo">
+            <form class="x-row" id="ma-form">
+              <input class="x-input" id="ma-in" maxlength="300" value="3 days in Montreal from Boston, mid range budget, love food and museums" aria-label="Describe your trip" autocomplete="off"/>
+              <button class="btn" type="submit" id="ma-go">Plan with agents</button>
+            </form>
+            <ol class="ma-agents" id="ma-agents" aria-live="polite">
+              <li data-agent="planner"><b>Planner</b><small>Waiting</small></li>
+              <li data-agent="flights"><b>Flights</b><small>Waiting</small></li>
+              <li data-agent="hotels"><b>Hotels</b><small>Waiting</small></li>
+              <li data-agent="activities"><b>Activities</b><small>Waiting</small></li>
+              <li data-agent="budget"><b>Budget</b><small>Waiting</small></li>
+              <li data-agent="synthesizer"><b>Synthesizer</b><small>Waiting</small></li>
+            </ol>
+            <div id="ma-out" aria-live="polite"></div>
+            <p class="fineprint" id="ma-note">The free server sleeps when idle, so the first plan can take up to a minute. Three plans per visitor per hour.</p>
+          </div>
+          <style>
+            .ma-agents { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+            .ma-agents li { padding: 10px 12px; border: 1px solid var(--stroke-secondary); border-radius: var(--r-s); display: grid; gap: 2px; transition: border-color .2s, background .2s; }
+            .ma-agents li small { font: var(--type-caption); color: var(--text-secondary); }
+            .ma-agents li.is-run { border-color: var(--x-accent); }
+            .ma-agents li.is-run small::after { content: " ..."; }
+            .ma-agents li.is-done { background: var(--fill-tertiary); }
+            .ma-agents li.is-skip { opacity: .5; }
+            #ma-out details { border: 1px solid var(--stroke-secondary); border-radius: var(--r-s); padding: 8px 12px; margin-top: 8px; }
+            #ma-out summary { font: var(--type-label); }
+            #ma-out pre { white-space: pre-wrap; word-break: break-word; font: var(--type-caption); margin: 8px 0 0; max-height: 260px; overflow: auto; }
+            #ma-out .ma-day { margin-top: 10px; }
+            #ma-out .ma-day p { margin: 2px 0; }
+          </style>
+          <script>
+          (function () {
+            var API = "https://lessgo-multiagent-api.onrender.com";
+            var form = document.getElementById("ma-form"), input = document.getElementById("ma-in");
+            var go = document.getElementById("ma-go"), out = document.getElementById("ma-out");
+            var cards = {};
+            document.querySelectorAll("#ma-agents li").forEach(function (li) { cards[li.dataset.agent] = li; });
+            function esc(s) { var d = document.createElement("div"); d.textContent = s == null ? "" : String(s); return d.innerHTML; }
+            function setCard(name, cls, text) {
+              var li = cards[name]; if (!li) return;
+              li.className = cls; li.querySelector("small").textContent = text;
+            }
+            function reset() {
+              Object.keys(cards).forEach(function (k) { setCard(k, "", "Waiting"); });
+              out.innerHTML = "";
+            }
+            function addNote(name, text) {
+              var d = document.createElement("details");
+              d.innerHTML = "<summary>" + esc(name.charAt(0).toUpperCase() + name.slice(1)) + " agent notes</summary><pre>" + esc(text) + "</pre>";
+              out.appendChild(d);
+            }
+            function showItinerary(it) {
+              var h = "<h3>" + esc(it.destination) + "</h3><p>" + esc(it.summary) + "</p>";
+              (it.days || []).forEach(function (d) {
+                h += "<div class=\"ma-day\"><b>Day " + esc(d.day) + ": " + esc(d.title) + "</b><p>Morning: " + esc(d.morning) + "</p><p>Afternoon: " + esc(d.afternoon) + "</p><p>Evening: " + esc(d.evening) + "</p></div>";
+              });
+              h += "<p><b>Estimated total: $" + Math.round(it.estimated_total_cost_usd || 0).toLocaleString() + "</b></p>";
+              var box = document.createElement("div"); box.innerHTML = h; out.insertBefore(box, out.firstChild);
+            }
+            function handle(e) {
+              if (e.type === "agent_start") setCard(e.agent, "is-run", e.agent === "planner" ? "Splitting the request" : e.agent === "synthesizer" ? "Merging notes" : "Working");
+              else if (e.type === "plan") {
+                var used = {}; (e.subtasks || []).forEach(function (s) { used[s.worker] = 1; });
+                setCard("planner", "is-done", "Assigned " + Object.keys(used).length + " agents");
+                ["flights", "hotels", "activities", "budget"].forEach(function (w) { if (!used[w]) setCard(w, "is-skip", "Not needed"); });
+              }
+              else if (e.type === "agent_done") { setCard(e.agent, e.ok ? "is-done" : "is-skip", e.ok ? "Done" : "Failed"); if (e.ok) addNote(e.agent, e.output); }
+              else if (e.type === "itinerary") { setCard("synthesizer", "is-done", "Done"); showItinerary(e.itinerary); }
+              else if (e.type === "error") out.insertAdjacentHTML("afterbegin", "<p>" + esc(e.error) + "</p>");
+            }
+            form.addEventListener("submit", function (ev) {
+              ev.preventDefault();
+              var q = input.value.trim(); if (q.length < 3) return;
+              reset(); go.disabled = true; go.textContent = "Agents working";
+              fetch(API + "/api/demo/stream", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ request: q }) })
+                .then(function (res) {
+                  if (!res.ok) return res.json().then(function (j) { throw new Error(j.error || "Request failed"); });
+                  var reader = res.body.getReader(), dec = new TextDecoder(), buf = "";
+                  function pump() {
+                    return reader.read().then(function (r) {
+                      if (r.done) return;
+                      buf += dec.decode(r.value, { stream: true });
+                      var parts = buf.split("\n\n"); buf = parts.pop();
+                      parts.forEach(function (p) { if (p.indexOf("data: ") === 0) { try { handle(JSON.parse(p.slice(6))); } catch (x) {} } });
+                      return pump();
+                    });
+                  }
+                  return pump();
+                })
+                .catch(function (err) { out.innerHTML = "<p>" + esc(err.message || "The demo is unavailable right now.") + "</p>"; })
+                .then(function () { go.disabled = false; go.textContent = "Plan with agents"; });
+            });
+          })();
+          </script>
         </section>
 
         <section class="section" id="paxos" data-nav="Paxos">
