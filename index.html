@@ -779,6 +779,7 @@ tr.is-highlight > :last-child { box-shadow: 12px 0 var(--fill-tertiary); }
 </style>
     <style>
       #lessgo { --x-accent: var(--chart-1); }
+      #agents { --x-accent: var(--chart-4); }
       #paxos { --x-accent: var(--chart-2); }
       #imagelab { --x-accent: var(--chart-3); }
       #pool { --x-accent: var(--chart-6); }
@@ -955,11 +956,14 @@ tr.is-highlight > :last-child { box-shadow: 12px 0 var(--fill-tertiary); }
           <div class="links">
             <a class="btn" href="https://github.com/aryanaher2299/TravelGenie" rel="noopener" target="_blank">Web source</a>
             <a class="btn" href="https://github.com/aryanaher2299/LessGO_IOS" rel="noopener" target="_blank">iOS source</a>
-            <a class="btn" href="https://github.com/aryanaher2299/lessgo_multiagent" rel="noopener" target="_blank">Multi agent source</a>
           </div>
-          <div class="x-flowwrap" id="ma-wrap">
-            <h3>Multi agent planner, live</h3>
-            <p class="fineprint">A planner agent splits your request, four specialist agents work in parallel, and a synthesizer merges their notes into one itinerary. This calls the real backend and Gemini, so you can watch each agent finish.</p>
+        </section>
+
+        <section class="section" id="agents" data-nav="Agents">
+          <div class="head">
+            <p class="head__eyebrow">Project 2 · Multi agent AI</p>
+            <h2>LessGO agents, a multi agent trip planner</h2>
+            <p class="head__sub">Six Gemini agents plan one trip together. Type a trip and watch each agent pick up its part, finish, and hand off, live from the real backend.</p>
           </div>
           <div class="x-demo" id="ma-demo">
             <form class="x-row" id="ma-form">
@@ -978,18 +982,34 @@ tr.is-highlight > :last-child { box-shadow: 12px 0 var(--fill-tertiary); }
             <p class="fineprint" id="ma-note">The free server sleeps when idle, so the first plan can take up to a minute. Three plans per visitor per hour.</p>
           </div>
           <style>
-            .ma-agents { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
-            .ma-agents li { padding: 10px 12px; border: 1px solid var(--stroke-secondary); border-radius: var(--r-s); display: grid; gap: 2px; transition: border-color .2s, background .2s; }
+            #agents .head h2 { font: var(--type-display); }
+            #ma-form .x-input { flex: 1 1 260px; }
+            .ma-agents { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+            .ma-agents li { padding: 12px 14px; border: 1px solid var(--stroke-secondary); border-radius: var(--r-m); display: grid; gap: 4px; transition: border-color .2s, background .2s, opacity .2s; }
+            .ma-agents li b { font: var(--type-body-strong); }
             .ma-agents li small { font: var(--type-caption); color: var(--text-secondary); }
-            .ma-agents li.is-run { border-color: var(--x-accent); }
+            .ma-agents li.is-run { border-color: var(--x-accent); box-shadow: 0 0 0 1px var(--x-accent) inset; }
             .ma-agents li.is-run small::after { content: " ..."; }
-            .ma-agents li.is-done { background: var(--fill-tertiary); }
-            .ma-agents li.is-skip { opacity: .5; }
-            #ma-out details { border: 1px solid var(--stroke-secondary); border-radius: var(--r-s); padding: 8px 12px; margin-top: 8px; }
-            #ma-out summary { font: var(--type-label); }
-            #ma-out pre { white-space: pre-wrap; word-break: break-word; font: var(--type-caption); margin: 8px 0 0; max-height: 260px; overflow: auto; }
-            #ma-out .ma-day { margin-top: 10px; }
-            #ma-out .ma-day p { margin: 2px 0; }
+            .ma-agents li.is-done { background: var(--fill-tertiary); border-color: var(--x-accent); }
+            .ma-agents li.is-done small::before { content: "\2713  "; color: var(--x-accent); }
+            .ma-agents li.is-skip { opacity: .45; }
+            .ma-result { margin-top: 16px; padding: 20px; border-radius: var(--r-l); background: var(--fill-tertiary); border-top: 3px solid var(--x-accent); }
+            .ma-result__top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 16px; }
+            .ma-result__top h3 { font: var(--type-heading); margin: 0; }
+            .ma-cost { font: var(--type-label); padding: 4px 12px; border-radius: var(--r-pill); background: var(--fill-system); color: var(--text-primary); border: 1px solid var(--x-accent); }
+            .ma-result__sum { font: var(--type-body); color: var(--text-secondary); margin: 8px 0 16px; }
+            .ma-days { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+            .ma-day { padding: 14px 16px; border-radius: var(--r-m); background: var(--fill-system); border: 1px solid var(--stroke-secondary); }
+            .ma-day__n { font: var(--type-tag); color: var(--text-secondary); text-transform: uppercase; letter-spacing: .06em; }
+            .ma-day h4 { font: var(--type-body-strong); margin: 2px 0 10px; }
+            .ma-slot { display: grid; grid-template-columns: 76px 1fr; gap: 8px; padding: 6px 0; border-top: 1px solid var(--stroke-secondary); }
+            .ma-slot span { font: var(--type-caption); color: var(--text-secondary); }
+            .ma-slot p { font: var(--type-caption); color: var(--text-primary); margin: 0; }
+            .ma-notes { margin-top: 12px; display: grid; gap: 8px; }
+            .ma-notes details { border: 1px solid var(--stroke-secondary); border-radius: var(--r-s); padding: 8px 12px; background: var(--fill-system); }
+            .ma-notes summary { font: var(--type-label); cursor: pointer; }
+            .ma-notes pre { white-space: pre-wrap; word-break: break-word; font: var(--type-caption); margin: 8px 0 0; max-height: 260px; overflow: auto; }
+            .ma-err { font: var(--type-body); color: var(--text-secondary); }
           </style>
           <script>
           (function () {
@@ -1005,20 +1025,23 @@ tr.is-highlight > :last-child { box-shadow: 12px 0 var(--fill-tertiary); }
             }
             function reset() {
               Object.keys(cards).forEach(function (k) { setCard(k, "", "Waiting"); });
-              out.innerHTML = "";
+              out.innerHTML = "<div class=\"ma-notes\" id=\"ma-notes\"></div>";
             }
             function addNote(name, text) {
               var d = document.createElement("details");
               d.innerHTML = "<summary>" + esc(name.charAt(0).toUpperCase() + name.slice(1)) + " agent notes</summary><pre>" + esc(text) + "</pre>";
-              out.appendChild(d);
+              (document.getElementById("ma-notes") || out).appendChild(d);
             }
             function showItinerary(it) {
-              var h = "<h3>" + esc(it.destination) + "</h3><p>" + esc(it.summary) + "</p>";
+              var h = "<div class=\"ma-result__top\"><h3>" + esc(it.destination) + "</h3><span class=\"ma-cost\">Est. $" + Math.round(it.estimated_total_cost_usd || 0).toLocaleString() + "</span></div>";
+              h += "<p class=\"ma-result__sum\">" + esc(it.summary) + "</p><div class=\"ma-days\">";
               (it.days || []).forEach(function (d) {
-                h += "<div class=\"ma-day\"><b>Day " + esc(d.day) + ": " + esc(d.title) + "</b><p>Morning: " + esc(d.morning) + "</p><p>Afternoon: " + esc(d.afternoon) + "</p><p>Evening: " + esc(d.evening) + "</p></div>";
+                h += "<div class=\"ma-day\"><span class=\"ma-day__n\">Day " + esc(d.day) + "</span><h4>" + esc(d.title) + "</h4>";
+                [["Morning", d.morning], ["Afternoon", d.afternoon], ["Evening", d.evening]].forEach(function (x) { if (x[1]) h += "<div class=\"ma-slot\"><span>" + x[0] + "</span><p>" + esc(x[1]) + "</p></div>"; });
+                h += "</div>";
               });
-              h += "<p><b>Estimated total: $" + Math.round(it.estimated_total_cost_usd || 0).toLocaleString() + "</b></p>";
-              var box = document.createElement("div"); box.innerHTML = h; out.insertBefore(box, out.firstChild);
+              h += "</div>";
+              var box = document.createElement("div"); box.className = "ma-result"; box.innerHTML = h; out.insertBefore(box, out.firstChild);
             }
             function handle(e) {
               if (e.type === "agent_start") setCard(e.agent, "is-run", e.agent === "planner" ? "Splitting the request" : e.agent === "synthesizer" ? "Merging notes" : "Working");
@@ -1029,7 +1052,7 @@ tr.is-highlight > :last-child { box-shadow: 12px 0 var(--fill-tertiary); }
               }
               else if (e.type === "agent_done") { setCard(e.agent, e.ok ? "is-done" : "is-skip", e.ok ? "Done" : "Failed"); if (e.ok) addNote(e.agent, e.output); }
               else if (e.type === "itinerary") { setCard("synthesizer", "is-done", "Done"); showItinerary(e.itinerary); }
-              else if (e.type === "error") out.insertAdjacentHTML("afterbegin", "<p>" + esc(e.error) + "</p>");
+              else if (e.type === "error") out.insertAdjacentHTML("afterbegin", "<p class=\"ma-err\">" + esc(e.error) + "</p>");
             }
             form.addEventListener("submit", function (ev) {
               ev.preventDefault();
@@ -1050,16 +1073,29 @@ tr.is-highlight > :last-child { box-shadow: 12px 0 var(--fill-tertiary); }
                   }
                   return pump();
                 })
-                .catch(function (err) { out.innerHTML = "<p>" + esc(err.message || "The demo is unavailable right now.") + "</p>"; })
+                .catch(function (err) { out.innerHTML = "<p class=\"ma-err\">" + esc(err.message || "The demo is unavailable right now.") + "</p>"; })
                 .then(function () { go.disabled = false; go.textContent = "Plan with agents"; });
             });
           })();
           </script>
+          <div class="x-flowwrap">
+            <h3>How the backend works</h3>
+            <ol class="x-flow">
+              <li><b>Request in</b><small>Django API on Render, Redis rate limit per visitor</small></li>
+              <li><b>Orchestrator agent</b><small>Splits the trip into subtasks and picks the specialists it needs</small></li>
+              <li><b>Specialists in parallel</b><small>Flights, hotels, activities and budget agents on a thread pool</small></li>
+              <li><b>Live stream</b><small>Each result is pushed to the page over Server Sent Events as it lands</small></li>
+              <li><b>Synthesizer agent</b><small>Merges the notes into a day by day plan, validated by a Pydantic schema</small></li>
+              <li><b>Plan delivered</b><small>Logged in users get it saved to Supabase Postgres</small></li>
+            </ol>
+            <p class="fineprint">Python · Django · Gunicorn gthread · Gemini 3.5 Flash Lite · Supabase auth and Postgres · Redis for limits and recent trips · retries on model overload · one failed specialist drops only its part.</p>
+          </div>
+          <div class="links"><a class="btn" href="https://github.com/aryanaher2299/lessgo_multiagent" rel="noopener" target="_blank">Source</a></div>
         </section>
 
         <section class="section" id="paxos" data-nav="Paxos">
           <div class="head">
-            <p class="head__eyebrow">Project 2 · Distributed systems</p>
+            <p class="head__eyebrow">Project 3 · Distributed systems</p>
             <h2>Paxos key-value store</h2>
             <p class="head__sub">Five replicas agree on every write. Crash two and writes still commit; crash three and they&#39;re rejected.</p>
           </div>
@@ -1100,7 +1136,7 @@ tr.is-highlight > :last-child { box-shadow: 12px 0 var(--fill-tertiary); }
         </section>
         <section class="section" id="imagelab" data-nav="Image lab">
           <div class="head">
-            <p class="head__eyebrow">Project 3 · Image processing</p>
+            <p class="head__eyebrow">Project 4 · Image processing</p>
             <h2>Image processing lab</h2>
             <p class="head__sub">Stack filters on a generated scene or your own photo, and watch the RGB histogram move.</p>
           </div>
@@ -1135,7 +1171,7 @@ tr.is-highlight > :last-child { box-shadow: 12px 0 var(--fill-tertiary); }
         </section>
         <section class="section" id="pool" data-nav="Pool">
           <div class="head">
-            <p class="head__eyebrow">Project 4 · Physics</p>
+            <p class="head__eyebrow">Project 5 · Physics</p>
             <h2>Pool simulator</h2>
             <p class="head__sub">Drag back from the white ball and let go to shoot. Pull further for more power.</p>
           </div>
@@ -1162,7 +1198,7 @@ tr.is-highlight > :last-child { box-shadow: 12px 0 var(--fill-tertiary); }
         </section>
         <section class="section" id="mos" data-nav="Batch OS">
           <div class="head">
-            <p class="head__eyebrow">Project 5 · Operating systems</p>
+            <p class="head__eyebrow">Project 6 · Operating systems</p>
             <h2>Batch OS scheduler</h2>
             <p class="head__sub">A tiny machine runs a job card one instruction at a time. Edit the card to trigger an interrupt.</p>
           </div>
