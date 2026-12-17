@@ -29,7 +29,51 @@
       .neu-logo--s { height: 18px; width: 16px; padding: 3px 4px; margin: 0 6px 2px 0; }
       .neu-logo--l { height: 30px; width: 27px; padding: 5px 6px; margin: 0 8px 4px 0; }
 </style>
-  </head>
+      <style id="neu-theme">
+      /* Black, red and white theme */
+      :root {
+        --neu-red: #c8102e;
+        --neu-red-bright: #e4263f;
+        --fill-primary-on: light-dark(#ffffff, #0a0a0a);
+        --fill-tertiary: light-dark(#f2f2f2, #161616);
+        --fill-primary: light-dark(#0a0a0a, #ffffff);
+        --text-primary-on: light-dark(#ffffff, #0a0a0a);
+        --stroke-primary: light-dark(#0a0a0a26, #ffffff26);
+        --stroke-secondary: light-dark(#0a0a0a14, #ffffff14);
+        --hero-surface: #0a0a0a;
+        --hero-scrim-strong: rgb(10 10 10 / 0.85);
+        --hero-scrim-soft: rgb(10 10 10 / 0.35);
+        --hero-scrim-side: rgb(10 10 10 / 0.55);
+        --hero-glass: rgb(10 10 10 / 0.5);
+        --hero-glass-faint: rgb(10 10 10 / 0.4);
+        --chart-1: var(--neu-red); --chart-2: var(--neu-red); --chart-3: var(--neu-red);
+        --chart-4: var(--neu-red); --chart-5: var(--neu-red); --chart-6: var(--neu-red); --chart-7: var(--neu-red);
+      }
+      body, .page { background: var(--fill-primary-on); }
+      .section[id] { --x-accent: var(--neu-red) !important; }
+      .hero:not(:has(.hero__img)) {
+        background-image:
+          radial-gradient(120% 90% at 85% 15%, rgb(200 16 46 / 0.75) 0%, rgb(200 16 46 / 0.18) 38%, transparent 62%),
+          radial-gradient(80% 70% at 10% 110%, rgb(200 16 46 / 0.35) 0%, transparent 55%),
+          linear-gradient(135deg, #050505 0%, #141414 55%, #2a0710 100%) !important;
+      }
+      .hero:has(.hero__img)::after {
+        background:
+          linear-gradient(to top, rgb(10 10 10 / 0.88) 0%, rgb(10 10 10 / 0.3) 45%, transparent 70%),
+          linear-gradient(to right, rgb(10 10 10 / 0.6) 0%, rgb(120 8 26 / 0.25) 60%, transparent 100%) !important;
+      }
+      .chip--solid { background: var(--neu-red) !important; color: #fff !important; border-color: var(--neu-red) !important; }
+      .chip--solid::before { background: #fff !important; }
+      .head h2, h1 { letter-spacing: -0.01em; }
+      .head__eyebrow { color: var(--neu-red-bright) !important; font-weight: 600; }
+      .stat__fig { color: var(--text-primary); }
+      .stat { border-color: var(--stroke-primary); }
+      .btn:hover, .chip:hover { border-color: var(--neu-red) !important; }
+      .nav a.is-active, .nav [aria-current="true"], .nav .is-active { background: var(--neu-red) !important; color: #fff !important; }
+      a.link { color: var(--neu-red-bright); }
+      ::selection { background: var(--neu-red); color: #fff; }
+    </style>
+</head>
   <body>
     <div class="page" id="top">
       <header class="nav glass" data-auto></header>
